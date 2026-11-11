@@ -131,6 +131,28 @@ def partition_edges(G, seed_node_set=None, stratify_by_seed=False):
     return inter_layer_edges, intra_layer_edges
 
 
+def _seed_nonseed_swap(edges, seed_node_set, nswap, max_tries, seed):
+    """Degree-preserving swap that keeps every edge seed-nonseed:
+    (a,b),(c,d) -> (a,d),(c,b) with a,c seeds and b,d non-seeds. nx.double_edge_swap
+    can instead pair the two seeds, moving edges into the seed_seed/nonseed_nonseed
+    strata, where they can duplicate an existing edge and drop a node's degree."""
+    rng = np.random.default_rng(seed)
+    E = [(u, v) if u in seed_node_set else (v, u) for u, v in edges]
+    present = set(E)
+    done = tries = 0
+    while done < nswap and tries < max_tries:
+        tries += 1
+        i, j = rng.integers(len(E), size=2)
+        (a, b), (c, d) = E[i], E[j]
+        if a == c or b == d or (a, d) in present or (c, b) in present:
+            continue
+        present -= {(a, b), (c, d)}
+        present |= {(a, d), (c, b)}
+        E[i], E[j] = (a, d), (c, b)
+        done += 1
+    return E
+
+
 def generate_layer_preserving_null(G, seed_node_set=None, stratify_by_seed=False,
                                     swap_factor=10, seed=0):
     """
@@ -158,6 +180,9 @@ def generate_layer_preserving_null(G, seed_node_set=None, stratify_by_seed=False
         n_edges = sub.number_of_edges()
         if n_edges >= 2 and sub.number_of_nodes() >= 4:
             n_swaps = max(1, swap_factor * n_edges)
+            if isinstance(key, tuple) and key[1] == "seed_nonseed":
+                H.add_edges_from(_seed_nonseed_swap(edges, seed_node_set, n_swaps, n_swaps * 10, seed + i + 1))
+                continue
             try:
                 nx.double_edge_swap(sub, nswap=n_swaps, max_tries=n_swaps * 10, seed=seed + i + 1)
             except nx.NetworkXError:

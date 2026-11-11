@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 6: Building disease module"
 echo "Running on host: $(hostname)"
@@ -18,14 +20,14 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 # unreachable seeds, written by step5 (empty file = none)
-EXCL=04_multixrank_prep/multixrank_hetero_input_pseudobulk/seeds/excluded_seeds.txt
+EXCL=$BUILD_WDIR/seeds/excluded_seeds.txt
 [ -f "$EXCL" ] || { echo "ERROR: $EXCL missing -- run step5 first"; exit 1; }
 
 python step6_build_disease_module.py \
-    --scores 05_multixrank_results/multixrank_pseudo_results/gene_rwr_scores.csv \
-    --per-celltype-scores 05_multixrank_results/multixrank_pseudo_results/per_celltype_scores.csv \
-    --input-dir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
-    --output-dir 06_disease_module/disease_module_output_pseudobulk \
+    --scores $BUILD_MXR/gene_rwr_scores.csv \
+    --per-celltype-scores $BUILD_MXR/per_celltype_scores.csv \
+    --input-dir $BUILD_WDIR \
+    --output-dir $BUILD_MODULE \
     --connectivity all \
     --k 200 \
     --max-bridge 30000 \

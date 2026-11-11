@@ -6,22 +6,22 @@ Cluster Type: hidef_from_comparison
 Annotation: hidef_from_comparison
 Gene data file: ../../expression_data/human_pain_genes_database.csv
 Multiple testing: Benjamini-Hochberg FDR, alpha=0.05 (family = all cluster x phenotype tests)
-Total clusters: 2383
+Total clusters: 1822
 Total genes with phenotypes: 536
 Total phenotypes: 13
 
 Analysis Results:
-Total clusters analyzed: 612
+Total clusters analyzed: 517
 Significant enrichments (adj p < 0.05): 0
 
 Top 10 Enrichments:
-  HiDeF_Cluster_Cluster1-117: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster2-306: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster2-332: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster3-519: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster2-733: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster3-722: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster2-862: FE=38.29, p=2.61e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster3-33: FE=23.30, p=4.29e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster2-86: FE=23.30, p=4.29e-02, adj_p=1.00e+00
-  HiDeF_Cluster_Cluster5-5: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster5-4: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster1-96: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster1-84: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster1-140: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster1-142: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster2-331: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster2-285: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster2-369: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster2-526: FE=23.30, p=4.29e-02, adj_p=1.00e+00
+  HiDeF_Cluster_Cluster2-568: FE=23.30, p=4.29e-02, adj_p=1.00e+00

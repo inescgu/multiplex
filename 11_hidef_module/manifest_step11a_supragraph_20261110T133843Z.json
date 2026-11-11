@@ -1,0 +1,28 @@
+{
+  "script": "step11a_supragraph.py",
+  "full_command": "step11a_supragraph.py --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk --module-csv 06_disease_module/disease_module_output_pseudobulk/disease_module.csv --output 11_hidef_module/supra_graph.pkl",
+  "args": {
+    "wdir": "04_multixrank_prep/multixrank_hetero_input_pseudobulk",
+    "output": "11_hidef_module/supra_graph.pkl",
+    "add_identity_coupling": false,
+    "module_csv": "06_disease_module/disease_module_output_pseudobulk/disease_module.csv",
+    "expand_hops": 0,
+    "keep_isolates": false
+  },
+  "inputs": {
+    "06_disease_module/disease_module_output_pseudobulk/disease_module.csv": {
+      "size": 537877,
+      "mtime": "2026-10-29T13:41:56.215176+00:00"
+    }
+  },
+  "timestamp_utc": "2026-11-10T13:38:43.957420+00:00",
+  "hostname": "node-g02.lisc",
+  "slurm_job_id": "7946284",
+  "git": {
+    "git_available": true,
+    "commit": "4671595e79ee22e2961f501a689d0f61986e651e",
+    "dirty": false,
+    "dirty_files": [],
+    "branch": "main"
+  }
+}

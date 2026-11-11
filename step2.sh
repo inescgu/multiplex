@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 echo "Step 2: Building LR (+ Reactome, + scored LIANA/NeuronChat) bipartite edges"
 echo "        between cell types, plus identity bipartite edges connecting"
 echo "        global_ppi to everything"
@@ -19,7 +21,7 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 python step2_build_bipartite_edges.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
+    --wdir $BUILD_WDIR \
     --lr-csv pathway_prep/lr_pairs_with_pathways.csv \
     --scored-lr-csv pathway_prep/lr_sources/liana_consensus_top.csv pathway_prep/lr_sources/neuronchat_long.csv \
     --ppi-pkl 00_inputs/ppi_network.pkl \

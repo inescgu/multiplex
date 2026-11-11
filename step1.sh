@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 1: Building per-cell-type PPI multiplex layers (heterogeneous structure)"
 echo "Running on host: $(hostname)"
@@ -18,8 +20,8 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 python step1_build_celltype_ppi.py \
-    --hdrg-layers-dir 02_hdrg_multiplex/multiplex_2025hdrg_pseudobulk/layers \
-    --output-wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
+    --hdrg-layers-dir $BUILD_LAYERS/layers \
+    --output-wdir $BUILD_WDIR \
     --layers-csv neurons_only.csv \
     --merge-by none \
     --base-ppi 00_inputs/ppi_network.pkl  # uncomment to add a fully-connected

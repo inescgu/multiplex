@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 5: Preflight seed reachability check"
 echo "Running on host: $(hostname)"
@@ -18,10 +20,10 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 python step5_preflight_seed_reachability.py \
-    --ref-graph 04_multixrank_prep/multixrank_hetero_input_pseudobulk/gene_reference_graph.pkl \
-    --seeds 04_multixrank_prep/multixrank_hetero_input_pseudobulk/seeds/seeds.txt \
+    --ref-graph $BUILD_WDIR/gene_reference_graph.pkl \
+    --seeds $BUILD_WDIR/seeds/seeds.txt \
     --lcc-per-layer \
     --exclude-ppi-seeds \
-    --write-excluded 04_multixrank_prep/multixrank_hetero_input_pseudobulk/seeds/excluded_seeds.txt
+    --write-excluded $BUILD_WDIR/seeds/excluded_seeds.txt
 
 echo "Finished at: $(date)"

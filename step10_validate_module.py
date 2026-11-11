@@ -364,8 +364,12 @@ def _init(state):
 
 def null_seeds(i, seed_int):
     S, rng = _S, np.random.default_rng(seed_int)
-    mapping = sample_matched(S["run_seeds"], S["ldeg"], S["bins"], rng, S["bin_size"],
-                             exclude=S["run_seeds"])
+    in_h = [s for s in S["run_seeds"] if s in S["ldeg"]]
+    mapping = sample_matched(in_h, S["ldeg"], S["bins"], rng, S["bin_size"], exclude=S["run_seeds"])
+    # seeds outside the per-layer LCCs (walked from, never anchors): match them on the unfiltered graph
+    outside = [s for s in S["run_seeds"] if s not in S["ldeg"]]
+    mapping.update(sample_matched(outside, S["ldeg_pre"], S["bins_pre"], rng, S["bin_size"],
+                                  exclude=set(S["run_seeds"]) | set(mapping.values())))
     if len(mapping) < max(1, len(S["run_seeds"]) // 2):
         return None
     anchors = [mapping[s] for s in S["anchors"] if s in mapping]
@@ -652,7 +656,9 @@ def main():
         exclude_celltypes=excl_ct, exclude_seed_celltypes=excl_seed_ct)
     H = s6.filter_to_lcc_per_layer(H_pre) if args.lcc_per_layer else H_pre
     all_seeds = [s6._norm_node(l) for l in open(seeds_path) if l.strip()]
-    run_seeds = [s for s in all_seeds if s in H]      # everything MultiXrank was seeded with
+    # MultiXrank (step 4) walks the unfiltered multiplex from every seed in seeds.txt, including the
+    # unreachable ones step 6 later excludes; they still shape the ranking, so seed the walk the same way
+    run_seeds = [s for s in all_seeds if s in H_pre]  # everything MultiXrank was seeded with
     anchors = [s for s in anchor_seeds if s in H]     # what anchored the module
 
     # true module
@@ -689,8 +695,12 @@ def main():
             sc.load()
 
     ldeg = layer_degrees(H)
+    ldeg_pre = layer_degrees(H_pre)
     S = dict(
         H=H, ldeg=ldeg, bins=build_layer_bins(H, ldeg, args.bin_size), bin_size=args.bin_size,
+        # only genes inside a layer can seed MultiXrank (bipartite-only nodes have no within-layer edge)
+        ldeg_pre=ldeg_pre, bins_pre=build_layer_bins(H_pre.subgraph([n for n, d in ldeg_pre.items() if d > 0]),
+                                                   ldeg_pre, args.bin_size),
         wdir=wdir, cfg=cfg, run_seeds=run_seeds, anchors=anchors,
         explicit_excluded=explicit_excluded, excl_ct=excl_ct,
         excluded_ct_upper={c.strip().upper() for c in excl_ct},

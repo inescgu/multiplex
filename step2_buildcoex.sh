@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 2: Building HDRG multiplex"
 echo "Running on host: $(hostname)"
@@ -20,8 +22,8 @@ source /lisc/data/scratch/menche/ines/multi_env/bin/activate
 python step2_build_25hdrg_multiplex.py \
     --markers-file 00_inputs/hdrg_expressed_pseudobulk.csv \
     --base-ppi 00_inputs/ppi_network.pkl \
-    --output-dir 02_hdrg_multiplex/multiplex_2025hdrg_pseudobulk \
+    --output-dir $BUILD_LAYERS \
     --seed-genes-file 00_inputs/seed_genes.csv \
-    --log2fc-threshold 0.25 --p-val-threshold 0.05
+    $BUILD_LAYER_FILTER
 
 echo "Finished at: $(date)"

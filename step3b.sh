@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 3b: Building LR (+ Reactome) bipartite edges between cell types,"
 echo "        plus identity bipartite edges connecting global_ppi to everything"
@@ -19,6 +21,6 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 python step3b_namespace_nodes.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
+    --wdir $BUILD_WDIR \
     --exclude-ppi-seeds
 echo "Finished at: $(date)"

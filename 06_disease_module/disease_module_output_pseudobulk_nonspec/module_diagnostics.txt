@@ -1,0 +1,73 @@
+======================================================================
+DISEASE MODULE DIAGNOSTICS (heterogeneous multiplex + bipartite)
+======================================================================
+Connectivity mode      : all
+Reference graph        : 04_multixrank_prep/multixrank_hetero_input_pseudobulk_nonspec/gene_reference_graph.pkl
+  nodes                : 215,200
+  edges                : 3,322,547
+Excluded cell types (graph+seeds) : (none)
+Excluded cell types (seeds only, still bridge-eligible) : ['global_ppi']
+  Implicitly dropped seeds: []
+
+--- SEEDS ---
+Seeds provided         : 4137
+Seeds excluded         : 0
+  Excluded list        : []
+Seeds after exclusion  : 4137
+Seeds in reference     : 4137
+Seeds missing          : 0
+
+--- SEED-ONLY SUBGRAPH ---
+Connected components   : 1529
+Largest seed CC size   : 2394
+Seed subgraph edges    : 6839
+Isolated seeds         : 1416
+  Examples: ['A-LTMR.TAC3::ABCB1', 'A-LTMR.TAC3::ABCC4', 'A-LTMR.TAC3::ACHE', 'A-LTMR.TAC3::ADAM11', 'A-LTMR.TAC3::ADCY5', 'A-LTMR.TAC3::ADCY8', 'A-LTMR.TAC3::ANXA1', 'A-LTMR.TAC3::BACE1', 'A-LTMR.TAC3::C5AR1', 'A-LTMR.TAC3::CACNA1H', 'A-LTMR.TAC3::CACNA2D1', 'A-LTMR.TAC3::CHRNA7', 'A-LTMR.TAC3::CHRNB2', 'A-LTMR.TAC3::CRIP2', 'A-LTMR.TAC3::CTSS', 'A-LTMR.TAC3::DICER1', 'A-LTMR.TAC3::DISC1', 'A-LTMR.TAC3::FSTL1', 'A-LTMR.TAC3::GLA', 'A-LTMR.TAC3::GNAZ']
+
+--- MODULE CONSTRUCTION ---
+Top-k requested            : 200
+Max bridging genes allowed : 30000
+Ranking pool size          : 215218
+Genes added                : 4757
+Full module size           : 8894
+Fully connected            : True
+
+--- BRIDGING ELBOW (components vs. genes added) ---
+Trajectory points saved    : 4757
+Trajectory CSV              : 06_disease_module/disease_module_output_pseudobulk_nonspec/bridging_trajectory.csv
+Elbow plot                  : 06_disease_module/disease_module_output_pseudobulk_nonspec/bridging_elbow.png
+Suggested elbow             : +787 genes bridged -> 173 components remaining (max distance from chord = 997.670)
+  This is a SUGGESTION (max-distance-from-chord method), not enforced. If you want to actually cut here, rerun with --max-bridge 787.
+
+--- FINAL MODULE ---
+Final module size       : 8894
+Final module edges      : 111320
+Used LCC fallback       : False
+Seeds in final module   : 4137 / 4137
+Seeds dropped by LCC    : 0
+
+--- DOMINANT CELL TYPE DISTRIBUTION ---
+  Ab-LTMR.ETV1                                488 genes
+  A-LTMR.TAC3                                 423 genes
+  A-Propr.HAPLN4                              414 genes
+  A-Propr.PCDH8                               395 genes
+  Ab-LTMR.NSG2                                393 genes
+  Ab-LTMR.LGI2                                388 genes
+  C-NP.MRGPRX1_GFRA2                          387 genes
+  A-PEP.KIT                                   385 genes
+  Ab-LTMR.CCKAR                               385 genes
+  A-PEP.SCGN_ADRA2C                           384 genes
+  A-PEP.NTRK3_S100A16                         383 genes
+  C-PEP.TAC1_CACNG5                           383 genes
+  C-NP.SST                                    383 genes
+  C-PEP.ADORA2B                               383 genes
+  C-PEP.TAC1_CHRNA3                           381 genes
+  C-Thermo.TRPM8                              379 genes
+  C-LTMR.CDH9                                 379 genes
+  C-Thermo.RXFP1                              378 genes
+  A-Propr.EPHA3                               378 genes
+  C-NP.MRGPRX1_MRGPRX4                        374 genes
+  A-PEP.CHRNA7_SLC18A3                        373 genes
+  ATF3                                        373 genes
+  global_ppi                                  305 genes
+======================================================================

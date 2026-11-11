@@ -1,3 +1,0 @@
-total_clusters_analyzed: 9923
-significant_clusters: 75
-total_genes_analyzed: 4136

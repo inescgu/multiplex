@@ -9,6 +9,8 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets the BUILD_* paths
+echo "Build: $BUILD"
 
 echo "Step 4: Running MultiXrank (heterogeneous multiplex + bipartite)"
 echo "Running on host: $(hostname)"
@@ -18,9 +20,9 @@ module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
 python step4_run_multixrank.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
+    --wdir $BUILD_WDIR \
     --config config.yml \
-    --output-dir 05_multixrank_results/multixrank_pseudo_results \
+    --output-dir $BUILD_MXR \
     --aggregation max
 
 echo "Finished at: $(date)"

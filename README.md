@@ -89,8 +89,21 @@ After Part B, run these by hand:
 | 12g | `step12g.sh` | `step12g_removed_genes.py` | Which genes the attack removes up to f_c, and what they share | `…/hub_removal/removed_genes/` |
 | 12-plots | `step12c.sh` | `step12c_plothubremoval.py` | Robustness plots | `12_hub_removal/plots/` |
 | SL | `compare_ml_sl.sh`, `plot_sl.sh`, `step6f.sh` | `compare_multiplex_vs_singlelayer.py`, `plot_sl_module_decomposition.py`, `step6f_export_sl_decomposition_wwiznet.py` | Matches multiplex HiDeF clusters to single-layer HiDeF modules; decomposition figures / animation | `$RUN_DIR/compare_singlelayer/` |
+| 13 | `13_specificity_comparison/compare_builds.sh` | `13_specificity_comparison/compare_builds.py` | Specific vs non-specific layers: layer size and cell-type similarity, MultiXrank rank agreement, module genes shared / only in one build, whether they are markers or broadly expressed, Enrichr per group | `13_specificity_comparison/results/` |
 
 `RUN_DIR` is set in `run_env.sh` (currently `11_hidef_module/results_cpm`).
+
+### Alternative build: non-specific layers
+
+The Part A launchers (2-layers, 1, 2, 3, 3b, 5, 4, 6, 6b) take their paths from the `BUILD` block in `run_env.sh`. The default `BUILD=pseudobulk` is the canonical build. `BUILD=pseudobulk_nonspec` builds layers from every reliably expressed gene (`00_inputs/hdrg_expressed_pseudobulk.csv` without the marker log2FC > 0.25 / FDR < 0.05 filter) and writes to `*_pseudobulk_nonspec` folders (MultiXrank: `05_multixrank_results/multixrank_pseudobulk_nonspec_results`).
+
+```bash
+BUILD=pseudobulk_nonspec bash submit_partA.sh      # chain + 6b only, no 7b; job IDs in slurm_logs/partA_jobs_pseudobulk_nonspec.txt
+sbatch 13_specificity_comparison/compare_builds.sh # after it finishes; ENRICH=0 skips Enrichr
+```
+
+The non-specific layers have 3-9x the genes and ~30x the layer edges (2.55M vs 86k), so `submit_partA.sh` asks for more memory and time for that build. Downstream steps (6c onwards, Part B) still point at the canonical build only.
+
 
 ### Runtime and memory
 

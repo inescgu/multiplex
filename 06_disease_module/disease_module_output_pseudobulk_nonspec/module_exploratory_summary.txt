@@ -1,0 +1,71 @@
+======================================================================
+MODULE EXPLORATORY DIAGNOSTICS
+======================================================================
+Total nodes: 8,894   Unique genes: 802
+Total edges (namespaced): 111,320   Unique gene-gene edges: 5,290   Identity edges: 4,814
+Cell types represented: 23
+
+Intra- vs inter-celltype edge breakdown:
+                     category  n_total_edges  pct_of_total_edges  n_unique_gene_edges  pct_of_unique_gene_edges
+               intra_celltype          42410               38.10                 4953                     89.20
+         inter_celltype (all)          68910               61.90                  687                     12.37
+  inter: identity (same gene)           4814                4.32                  263                      4.74
+       inter: cross-gene (LR)          64096               57.58                  424                      7.64
+                        TOTAL         111320              100.00                 5553                    100.00
+  Table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_edge_type_breakdown.csv
+
+Per-cell-type breakdown:
+           cell_type major_category  n_nodes  n_intra_celltype_edges  pct_of_module_nodes  n_seeds  seed_fraction_of_celltype  n_isolated_nodes  n_isolated_seeds
+        Ab-LTMR.ETV1        A-fiber      488                    2741                 5.49      149                     0.3053                 0                 0
+         A-LTMR.TAC3        A-fiber      423                    2266                 4.76      175                     0.4137                 0                 0
+      A-Propr.HAPLN4        A-fiber      414                    2327                 4.65      169                     0.4082                 0                 0
+       A-Propr.PCDH8        A-fiber      395                    1975                 4.44      187                     0.4734                 0                 0
+        Ab-LTMR.NSG2        A-fiber      393                    1952                 4.42      185                     0.4707                 0                 0
+        Ab-LTMR.LGI2        A-fiber      388                    2044                 4.36      180                     0.4639                 0                 0
+  C-NP.MRGPRX1_GFRA2        C-fiber      387                    2066                 4.35      182                     0.4703                 0                 0
+           A-PEP.KIT        A-fiber      385                    1786                 4.33      200                     0.5195                 0                 0
+       Ab-LTMR.CCKAR        A-fiber      385                    1916                 4.33      182                     0.4727                 0                 0
+   A-PEP.SCGN_ADRA2C        A-fiber      384                    1953                 4.32      184                     0.4792                 0                 0
+ A-PEP.NTRK3_S100A16        A-fiber      383                    1747                 4.31      204                     0.5326                 0                 0
+   C-PEP.TAC1_CACNG5        C-fiber      383                    1954                 4.31      180                     0.4700                 0                 0
+            C-NP.SST        C-fiber      383                    1977                 4.31      189                     0.4935                 0                 0
+       C-PEP.ADORA2B        C-fiber      383                    1743                 4.31      197                     0.5144                 0                 0
+   C-PEP.TAC1_CHRNA3        C-fiber      381                    1706                 4.28      193                     0.5066                 0                 0
+      C-Thermo.TRPM8        C-fiber      379                    1676                 4.26      197                     0.5198                 0                 0
+         C-LTMR.CDH9        C-fiber      379                    1665                 4.26      201                     0.5303                 0                 0
+      C-Thermo.RXFP1        C-fiber      378                    1683                 4.25      200                     0.5291                 0                 0
+       A-Propr.EPHA3        A-fiber      378                    1618                 4.25      201                     0.5317                 0                 0
+C-NP.MRGPRX1_MRGPRX4        C-fiber      374                    1649                 4.21      196                     0.5241                 0                 0
+A-PEP.CHRNA7_SLC18A3        A-fiber      373                    1803                 4.19      185                     0.4960                 0                 0
+                ATF3 Non-classified      373                    1697                 4.19      201                     0.5389                 0                 0
+          global_ppi        unknown      305                     466                 3.43        0                     0.0000                 0                 0
+
+Isolated nodes overall: 0 (of which seeds: 0)
+Seed lines in seeds.txt: 4137  | unique nodes: 4137  | unique genes: 256  | duplicate lines: none
+Seeds in final module: 4137 / 4137
+Seeds isolated in module: 0
+Seed genes seeded under >1 cell type: 4123
+
+Full seed-level table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_seed_membership.csv
+Full per-cell-type table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_per_celltype.csv
+
+Seed distribution by cell type plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_seed_pct_by_celltype.png
+Module composition by cell type plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_pct_by_celltype.png
+Top seed genes plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_top_seed_genes.png
+
+Seed connectivity across ALL layers (not just final module):
+  Table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_seed_layer_connectivity.csv
+
+Expression specificity (vs. cell_type_markers.csv):
+  Seed table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_seed_expression_specificity.csv
+  Top module-gene table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_top_gene_expression_specificity.csv
+  Plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_specificity_vs_centrality.png
+
+Interaction-type breakdown (LR-inference method / NeuronChat ligand_type):
+  Candidate scored-LR edges (post step2 filtering): 19,391
+  Of those, present in final module                : 5,855
+  [candidate / source] table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_candidate_lr_by_source.csv | plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_candidate_lr_by_source.png
+  [candidate / ligand_type] table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_candidate_lr_by_ligand_type.csv | plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_candidate_lr_by_ligand_type.png
+  [module / source] table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_lr_by_source.csv | plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_lr_by_source.png
+  [module / ligand_type] table -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_lr_by_ligand_type.csv | plot -> 06_disease_module/disease_module_output_pseudobulk_nonspec/module_exploratory_module_lr_by_ligand_type.png
+======================================================================
