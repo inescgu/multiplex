@@ -5,7 +5,8 @@ Compare two Part A builds of the multiplex, by default:
   B = pseudobulk_nonspec  reliably expressed layers, no specificity filter
 
 Questions:
-  1. Layers   - how big are they, and how similar are cell types to each other?
+  1. Layers   - how big are they, and how similar are cell types to each other
+                (Jaccard on genes AND on PPI edges)?
   2. Ranking  - how much does the MultiXrank gene ranking change?
   3. Module   - which genes are shared / only in A / only in B, and where do they sit
                 (which cell types, seeds or not)?
@@ -17,14 +18,18 @@ Paths come from run_env.sh via compare_builds.sh, so they always match what Part
 
 Outputs (in --output-dir):
   summary.txt
-  layer_sizes.csv, layer_jaccard_<build>.csv, fig_layer_sizes.png, fig_layer_jaccard.png
+  layer_sizes.csv, layer_jaccard_<build>.csv, layer_edge_jaccard_<build>.csv,
+  fig_layer_sizes.png, fig_layer_jaccard.png, fig_layer_edge_jaccard.png
+  criterion_sweep.csv  layer size / node + edge Jaccard for a range of specificity criteria
   rwr_rank_comparison.csv, topk_overlap.csv, fig_rwr_ranks.png, fig_topk_overlap.png
   module_genes_compared.csv, module_composition.csv, seeds_in_modules.csv,
   fig_module_composition.png, fig_gene_specificity.png, fig_missing_vs_ranked.png
   enrichment/enrichr_<group>.csv  (with --enrichment)
 """
 import argparse
+import itertools
 import json
+import pickle
 import os
 import sys
 
@@ -51,6 +56,44 @@ def norm_ct(s):
     return str(s).replace("/", "_")
 
 
+GENE_ID = {}  # gene -> int, shared by both builds so edge ids are comparable
+
+
+def _gid(genes):
+    return np.array([GENE_ID.setdefault(g, len(GENE_ID)) for g in genes], dtype=np.int64)
+
+
+def edge_ids(u_genes, v_genes):
+    """Undirected gene-pair ids (int64), unique, self-pairs dropped."""
+    u, v = _gid(u_genes), _gid(v_genes)
+    lo, hi = np.minimum(u, v), np.maximum(u, v)
+    keep = lo != hi
+    return np.unique(lo[keep] * (1 << 31) + hi[keep])
+
+
+def load_layer_edges(wdir, neurons):
+    """Final per-layer PPI edges (after step 1 LCC / step 3b namespacing), as gene-pair ids."""
+    out = {}
+    for ct in neurons:
+        f = os.path.join(wdir, "multiplex", ct, "ppi_layer.tsv")
+        if not os.path.exists(f):
+            continue
+        e = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1], dtype=str)
+        strip = lambda col: col.str.split("::", n=1).str[-1]
+        out[ct] = edge_ids(strip(e[0]), strip(e[1]))
+    return out
+
+
+def load_module_edges(module_dir):
+    """Module edges two ways: exact namespaced node pairs, and collapsed to gene pairs
+    (identity edges between copies of the same gene in different layers drop out)."""
+    G = pickle.load(open(os.path.join(module_dir, "module_graph.pkl"), "rb"))
+    exact = {tuple(sorted(e)) for e in G.edges()}
+    gene = lambda n: n.split("::", 1)[-1]
+    pairs = {tuple(sorted((gene(u), gene(v)))) for u, v in G.edges() if gene(u) != gene(v)}
+    return exact, pairs
+
+
 def load_build(name, layers, wdir, mxr, module, neurons):
     print(f"Loading build {name}")
     for p in (layers, wdir, mxr, module):
@@ -70,6 +113,8 @@ def load_build(name, layers, wdir, mxr, module, neurons):
     b["module_genes"] = set(m["gene"])
     excl = os.path.join(wdir, "seeds", "excluded_seeds.txt")
     b["excluded_seeds"] = open(excl).read().split() if os.path.exists(excl) else []
+    b["layer_edges"] = load_layer_edges(wdir, neurons)
+    b["module_edges_exact"], b["module_edges_gene"] = load_module_edges(module)
     return b
 
 
@@ -80,6 +125,67 @@ def jaccard_matrix(gene_sets, order):
             s, t = gene_sets.get(a, set()), gene_sets.get(c, set())
             J.loc[a, c] = len(s & t) / len(s | t) if (s | t) else np.nan
     return J
+
+
+def edge_jaccard_matrix(edge_sets, order):
+    J = pd.DataFrame(index=order, columns=order, dtype=float)
+    for i, a in enumerate(order):
+        J.loc[a, a] = 1.0 if len(edge_sets.get(a, ())) else np.nan
+        for c in order[i + 1:]:
+            s, t = edge_sets.get(a), edge_sets.get(c)
+            if s is None or t is None:
+                continue
+            inter = len(np.intersect1d(s, t, assume_unique=True))
+            union = len(s) + len(t) - inter
+            J.loc[a, c] = J.loc[c, a] = inter / union if union else np.nan
+    return J
+
+
+def jac(s, t):
+    return len(s & t) / len(s | t) if (s | t) else np.nan
+
+
+def criterion_sweep(expr_csv, ppi_pkl, neurons):
+    """Layer size and cell-type similarity (node AND within-layer PPI edge Jaccard) for a
+    range of specificity criteria, all on top of the expression/detection/reproducibility
+    filter already in expr_csv. Layers are the PPI-induced subgraphs on each cell type's genes,
+    before step 1's largest-component filter; bipartite (between-layer) edges are not included."""
+    G = pickle.load(open(ppi_pkl, "rb"))
+    gid = {g: i for i, g in enumerate(G.nodes())}
+    N = len(gid)
+    d = pd.read_csv(expr_csv)
+    d["cell_type"] = d["cell_type"].map(norm_ct)
+    d["gene"] = d["gene"].astype(str).str.upper()
+    d = d[d["cell_type"].isin(neurons) & d["gene"].isin(gid)]
+    lfc, fdr = d["marker_log2FC"], d["marker_FDR"]
+    sig = fdr < 0.05
+    schemes = [
+        ("None: all reliably expressed", pd.Series(True, index=d.index)),
+        ("Not depleted: drop log2FC < -0.25 & FDR < 0.05", ~((lfc < -0.25) & sig)),
+        ("Not depleted, stricter: drop log2FC < 0 & FDR < 0.05", ~((lfc < 0) & sig)),
+        ("Enriched: log2FC > 0, FDR < 0.05", (lfc > 0) & sig),
+        ("Canonical: log2FC > 0.25, FDR < 0.05", (lfc > 0.25) & sig),
+        ("log2FC > 0.5, FDR < 0.05", (lfc > 0.5) & sig),
+        ("log2FC > 1, FDR < 0.05", (lfc > 1) & sig),
+    ]
+    rows = []
+    for name, mask in schemes:
+        sets = {c: set(g["gene"]) for c, g in d[mask.fillna(False)].groupby("cell_type")}
+        edges = {}
+        for c, genes in sets.items():
+            e = np.array([(gid[u], gid[v]) for u, v in G.subgraph(genes).edges()], dtype=np.int64).reshape(-1, 2)
+            edges[c] = np.unique(e.min(1) * N + e.max(1))
+        node_j = [jac(a, b) for a, b in itertools.combinations(sets.values(), 2)]
+        edge_j = []
+        for a, b in itertools.combinations(edges.values(), 2):
+            i = len(np.intersect1d(a, b, assume_unique=True)); u = len(a) + len(b) - i
+            edge_j.append(i / u if u else np.nan)
+        sizes = [len(v) for v in sets.values()]
+        rows.append({"criterion": name, "median_genes_per_layer": int(np.median(sizes)),
+                     "smallest_layer": min(sizes), "node_jaccard_mean": np.nanmean(node_j),
+                     "edge_jaccard_mean": np.nanmean(edge_j),
+                     "layer_edges": sum(len(e) for e in edges.values())})
+    return pd.DataFrame(rows)
 
 
 def offdiag_mean(J):
@@ -140,6 +246,7 @@ def main():
     ap.add_argument("--expressed-csv", default="00_inputs/hdrg_expressed_pseudobulk.csv")
     ap.add_argument("--neurons-csv", default="neurons_only.csv")
     ap.add_argument("--seed-csv", default="00_inputs/seed_genes.csv")
+    ap.add_argument("--ppi", default="00_inputs/ppi_network.pkl", help="for the criterion sweep")
     ap.add_argument("--marker-log2fc", type=float, default=0.25, help="as in the specific build")
     ap.add_argument("--marker-fdr", type=float, default=0.05)
     ap.add_argument("--output-dir", default="13_specificity_comparison/results")
@@ -158,6 +265,20 @@ def main():
     ann = expression_annotation(a.expressed_csv, neurons, a.marker_log2fc, a.marker_fdr)
     lines = [f"Build comparison: A = {nA}   vs   B = {nB}", "=" * 70]
 
+    # ------------------------------------------------------------------ 0. criterion sweep
+    print("Specificity criterion sweep ...")
+    sw = criterion_sweep(a.expressed_csv, a.ppi, neurons)
+    sw.to_csv(os.path.join(out, "criterion_sweep.csv"), index=False)
+    lines += ["", "0. SPECIFICITY CRITERION SWEEP",
+              "  Each criterion is added on top of expression, detection and reproducibility.",
+              "  Jaccard = mean over cell-type pairs; edges = PPI edges within each layer",
+              "  (not between-layer edges), genes restricted to the PPI, before step 1's LCC filter.",
+              "",
+              sw.to_string(index=False, formatters={
+                  "node_jaccard_mean": "{:.2f}".format, "edge_jaccard_mean": "{:.3f}".format,
+                  "layer_edges": "{:,}".format, "median_genes_per_layer": "{:,}".format,
+                  "smallest_layer": "{:,}".format})]
+
     # ------------------------------------------------------------------ 1. layers
     rows = []
     for ct in neurons:
@@ -169,6 +290,13 @@ def main():
             r[f"genes_after_lcc_{X['name']}"] = len(X["gene_sets"].get(ct, ()))
         sa, sb = A["gene_sets"].get(ct, set()), B["gene_sets"].get(ct, set())
         r["frac_A_genes_in_B"] = len(sa & sb) / len(sa) if sa else np.nan
+        ea, eb = A["layer_edges"].get(ct), B["layer_edges"].get(ct)
+        r[f"final_edges_{nA}"] = len(ea) if ea is not None else np.nan
+        r[f"final_edges_{nB}"] = len(eb) if eb is not None else np.nan
+        if ea is not None and eb is not None and len(ea):
+            inter = len(np.intersect1d(ea, eb, assume_unique=True))
+            r["frac_A_edges_in_B"] = inter / len(ea)
+            r["edge_jaccard_A_vs_B"] = inter / (len(ea) + len(eb) - inter)
         rows.append(r)
     ls = pd.DataFrame(rows)
     ls.to_csv(os.path.join(out, "layer_sizes.csv"), index=False)
@@ -184,6 +312,14 @@ def main():
               f"  mean Jaccard between cell types (how alike layers are)   "
               f"{nA}: {offdiag_mean(JA):.3f}   {nB}: {offdiag_mean(JB):.3f}",
               f"  median fraction of A-layer genes also in the B layer: {ls['frac_A_genes_in_B'].median():.3f}"]
+    print("Edge Jaccard between cell types ...")
+    EA, EB = edge_jaccard_matrix(A["layer_edges"], neurons), edge_jaccard_matrix(B["layer_edges"], neurons)
+    EA.to_csv(os.path.join(out, f"layer_edge_jaccard_{nA}.csv"))
+    EB.to_csv(os.path.join(out, f"layer_edge_jaccard_{nB}.csv"))
+    lines += [f"  mean EDGE Jaccard between cell types (how alike layer wiring is)   "
+              f"{nA}: {offdiag_mean(EA):.3f}   {nB}: {offdiag_mean(EB):.3f}",
+              f"  median fraction of A-layer edges also in the B layer: {ls['frac_A_edges_in_B'].median():.3f}",
+              f"  median edge Jaccard of the same cell type, A vs B: {ls['edge_jaccard_A_vs_B'].median():.3f}"]
 
     fig, ax = plt.subplots(figsize=(10, 4))
     x = np.arange(len(neurons)); w = 0.38
@@ -195,15 +331,17 @@ def main():
     ax.legend(loc="upper left", ncol=2)
     fig.tight_layout(); fig.savefig(os.path.join(out, "fig_layer_sizes.png")); plt.close(fig)
 
-    fig, axs = plt.subplots(1, 2, figsize=(13, 5.8))
-    for axi, (J, n) in zip(axs, ((JA, nA), (JB, nB))):
-        im = axi.imshow(J.values.astype(float), cmap="Blues", vmin=0, vmax=1)
-        axi.set_xticks(range(len(neurons)), neurons, rotation=90, fontsize=6)
-        axi.set_yticks(range(len(neurons)), neurons, fontsize=6)
-        axi.grid(False)
-        axi.set_title(f"{n}  (mean off-diagonal {offdiag_mean(J):.2f})", loc="left")
-    fig.colorbar(im, ax=axs, shrink=0.7, label="Jaccard similarity of layer genes")
-    fig.savefig(os.path.join(out, "fig_layer_jaccard.png"), bbox_inches="tight"); plt.close(fig)
+    for (MA, MB), what, fname in (((JA, JB), "genes", "fig_layer_jaccard.png"),
+                                  ((EA, EB), "PPI edges", "fig_layer_edge_jaccard.png")):
+        fig, axs = plt.subplots(1, 2, figsize=(13, 5.8))
+        for axi, (J, n) in zip(axs, ((MA, nA), (MB, nB))):
+            im = axi.imshow(J.values.astype(float), cmap="Blues", vmin=0, vmax=1)
+            axi.set_xticks(range(len(neurons)), neurons, rotation=90, fontsize=6)
+            axi.set_yticks(range(len(neurons)), neurons, fontsize=6)
+            axi.grid(False)
+            axi.set_title(f"{n}  (mean off-diagonal {offdiag_mean(J):.2f})", loc="left")
+        fig.colorbar(im, ax=axs, shrink=0.7, label=f"Jaccard similarity of layer {what}")
+        fig.savefig(os.path.join(out, fname), bbox_inches="tight"); plt.close(fig)
 
     # ------------------------------------------------------------------ 2. ranking
     rk = A["rwr"][["rwr_score", "rank"]].join(B["rwr"][["rwr_score", "rank"]], how="outer",
@@ -275,11 +413,18 @@ def main():
     sd = pd.DataFrame(seed_rows)
     sd.to_csv(os.path.join(out, "seeds_in_modules.csv"), index=False)
 
-    jac = len(gA & gB) / len(gA | gB) if (gA | gB) else np.nan
+    jac_genes = jac(gA, gB)
+    mjE = jac(A["module_edges_exact"], B["module_edges_exact"])
+    mjG = jac(A["module_edges_gene"], B["module_edges_gene"])
     lines += ["", "3. DISEASE MODULE",
               sd.to_string(index=False),
               f"  module genes: shared {len(groups['shared'])}, only {nA} {len(groups[f'only_{nA}'])}, "
-              f"only {nB} {len(groups[f'only_{nB}'])}   (Jaccard {jac:.3f})"]
+              f"only {nB} {len(groups[f'only_{nB}'])}   (Jaccard {jac_genes:.3f})",
+              f"  module edges, cell-type nodes ({nA} {len(A['module_edges_exact']):,}, {nB} {len(B['module_edges_exact']):,}): "
+              f"Jaccard {mjE:.3f}",
+              f"  module edges collapsed to gene pairs ({nA} {len(A['module_edges_gene']):,}, "
+              f"{nB} {len(B['module_edges_gene']):,}, shared {len(A['module_edges_gene'] & B['module_edges_gene']):,}): "
+              f"Jaccard {mjG:.3f}"]
     for k, v in groups.items():
         sub = g[g.group == k]
         lines.append(f"  {k:28s} n={len(v):5d}  seeds={int(sub.is_seed.sum()):4d}  "

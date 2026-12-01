@@ -28,6 +28,7 @@ EXTRA=${EXTRA:-}
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 echo "Step 10: validate disease module | nulls: $NULLS | extra: $EXTRA"
 echo "Running on host: $(hostname)"
 echo "Starting at: $(date)"
@@ -35,7 +36,7 @@ echo "SLURM_JOB_ID: $SLURM_JOB_ID | CPUs: $SLURM_CPUS_PER_TASK"
 
 module load Python/3.12.3-GCCcore-13.3.0
 source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
-mkdir -p slurm_logs 10_validation
+mkdir -p slurm_logs 10_validation${BUILD_TAG}
 START_MARK=$(mktemp); touch "$START_MARK"
 
 export OMP_NUM_THREADS=1
@@ -45,8 +46,8 @@ export PYTHONUNBUFFERED=1
 
 python -c "import multixrank, yaml, pyarrow, matplotlib, networkx" || exit 1
 
-WDIR=04_multixrank_prep/multixrank_hetero_input_pseudobulk
-SCORES=05_multixrank_results/multixrank_pseudo_results/gene_rwr_scores.csv
+WDIR=$BUILD_WDIR
+SCORES=$BUILD_MXR/gene_rwr_scores.csv
 
 # The step6 flags below must be IDENTICAL to the step6 run that made disease_module.csv
 # (both read the excluded seeds from the file step5 writes).
@@ -56,8 +57,8 @@ python -u step10_validate_module.py \
     --wdir $WDIR \
     --config config.yml \
     --scores $SCORES \
-    --disease-module-csv 06_disease_module/disease_module_output_pseudobulk/disease_module.csv \
-    --output-dir 10_validation \
+    --disease-module-csv $BUILD_MODULE/disease_module.csv \
+    --output-dir 10_validation${BUILD_TAG} \
     --connectivity all \
     --k 200 \
     --max-bridge 30000 \
@@ -81,7 +82,7 @@ echo "Exit code: $?"
 # so fail the job unless each requested null wrote a fresh summary. Skipped for split --perm-range runs.
 if [[ "$EXTRA" != *--perm-range* ]]; then
     for N in $NULLS; do
-        S=10_validation/null_${N}_summary.csv
+        S=10_validation${BUILD_TAG}/null_${N}_summary.csv
         if [ ! -f "$S" ] || [ "$S" -ot "$START_MARK" ]; then
             echo "ERROR: no new $S -- check the log for failed permutations"; exit 1
         fi

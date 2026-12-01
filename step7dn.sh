@@ -9,6 +9,7 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 echo "Step 7d: Neighbor profiles - can by run anytime after step 1"
 echo "Running on host: $(hostname)"
@@ -19,9 +20,9 @@ source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 
  
 python step7d_seed_layer_profile.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
-    --output-dir 07d_module_neighbors \
-    --disease-module-csv 06_disease_module/disease_module_output_pseudobulk/disease_module.csv \
+    --wdir $BUILD_WDIR \
+    --output-dir 07d_module_neighbors${BUILD_TAG} \
+    --disease-module-csv $BUILD_MODULE/disease_module.csv \
     --seed-csv 00_inputs/seed_genes.csv \
     --markers-csv 00_inputs/hdrg_pseudobulk_markers_all.csv
 

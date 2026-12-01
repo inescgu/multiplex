@@ -9,6 +9,7 @@
 # Array range is set by submit_step12_split.sh (--array=0-N-1%10)
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 echo "Step 12b null replicate ${SLURM_ARRAY_TASK_ID}"
 echo "Running on host: $(hostname)"; echo "Starting at: $(date)"
@@ -16,8 +17,8 @@ module load Python/3.12.3-GCCcore-13.3.0   # general_env is built on 3.12.3
 source /lisc/data/scratch/menche/ines/general_env/bin/activate
 
 python step12b_null_replicate.py \
-    --module-graph 06_disease_module/disease_module_output_pseudobulk/module_graph.pkl \
-    --output-dir 12_hub_removal \
+    --module-graph $BUILD_MODULE/module_graph.pkl \
+    --output-dir 12_hub_removal${BUILD_TAG} \
     --step 10 \
     --cascading-step 10 \
     --betweenness-k 200 \

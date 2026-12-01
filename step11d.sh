@@ -22,8 +22,8 @@ source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 snapshot "$RUN_DIR"
 
 python step11d_validation.py \
-    --supra-graph 11_hidef_module/supra_graph.pkl \
-    --ensemble 11_hidef_module/ensemble.pkl \
+    --supra-graph $HIDEF_DIR/supra_graph.pkl \
+    --ensemble $HIDEF_DIR/ensemble.pkl \
     --nodes-file "$RUN_DIR/heterogeneous_hidef_faithful_cpm.nodes" \
     --min-size 4 \
     --output "$RUN_DIR/infomap_crosscheck.json"

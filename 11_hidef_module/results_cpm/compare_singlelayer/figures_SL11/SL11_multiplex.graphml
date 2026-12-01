@@ -1,0 +1,462 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d8" for="edge" attr.name="within_submodule" attr.type="boolean" />
+  <key id="d7" for="edge" attr.name="etype" attr.type="string" />
+  <key id="d6" for="node" attr.name="y" attr.type="double" />
+  <key id="d5" for="node" attr.name="x" attr.type="double" />
+  <key id="d4" for="node" attr.name="highlight" attr.type="boolean" />
+  <key id="d3" for="node" attr.name="in_sl_module" attr.type="boolean" />
+  <key id="d2" for="node" attr.name="submodule" attr.type="string" />
+  <key id="d1" for="node" attr.name="cell_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="gene" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="A-Propr.PCDH8::ALDH1A3">
+      <data key="d0">ALDH1A3</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">78.11129889306551</data>
+      <data key="d6">-426.079167646854</data>
+    </node>
+    <node id="A-Propr.PCDH8::GDPD1">
+      <data key="d0">GDPD1</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">271.76355083237837</data>
+      <data key="d6">-484.53151443531675</data>
+    </node>
+    <node id="A-Propr.PCDH8::HCN1">
+      <data key="d0">HCN1</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">140.08757696127222</data>
+      <data key="d6">-353.49080780854786</data>
+    </node>
+    <node id="A-Propr.PCDH8::HDAC9">
+      <data key="d0">HDAC9</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">311.5415706733482</data>
+      <data key="d6">-299.1567774377789</data>
+    </node>
+    <node id="A-Propr.PCDH8::LIAS">
+      <data key="d0">LIAS</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">44.94402884157675</data>
+      <data key="d6">-438.06545780020883</data>
+    </node>
+    <node id="A-Propr.PCDH8::P2RX6">
+      <data key="d0">P2RX6</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">333.8156695397436</data>
+      <data key="d6">-450.8860242813109</data>
+    </node>
+    <node id="A-Propr.PCDH8::PEX5L">
+      <data key="d0">PEX5L</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">103.26588145474247</data>
+      <data key="d6">-282.24943517125956</data>
+    </node>
+    <node id="A-Propr.PCDH8::PPP2R2B">
+      <data key="d0">PPP2R2B</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">180.51715032401395</data>
+      <data key="d6">-427.2396161783269</data>
+    </node>
+    <node id="A-Propr.PCDH8::SERPINA1">
+      <data key="d0">SERPINA1</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">297.5452903820375</data>
+      <data key="d6">-382.76399960405996</data>
+    </node>
+    <node id="A-Propr.PCDH8::SFXN4">
+      <data key="d0">SFXN4</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">322.40641316096503</data>
+      <data key="d6">-386.4089018337181</data>
+    </node>
+    <node id="A-Propr.PCDH8::TF">
+      <data key="d0">TF</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-137</data>
+      <data key="d3">True</data>
+      <data key="d4">False</data>
+      <data key="d5">254.8058274818774</data>
+      <data key="d6">-437.140252601457</data>
+    </node>
+    <node id="A-PEP.NTRK3_S100A16::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">A-PEP.NTRK3_S100A16</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">626.7686158621366</data>
+      <data key="d6">-13.20799552100868</data>
+    </node>
+    <node id="A-PEP.NTRK3_S100A16::HCN4">
+      <data key="d0">HCN4</data>
+      <data key="d1">A-PEP.NTRK3_S100A16</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">647.8467238021652</data>
+      <data key="d6">-22.510429107158618</data>
+    </node>
+    <node id="A-Propr.HAPLN4::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">A-Propr.HAPLN4</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">579.2523501124656</data>
+      <data key="d6">67.40451226174615</data>
+    </node>
+    <node id="A-Propr.PCDH8::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">A-Propr.PCDH8</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">528.556953633199</data>
+      <data key="d6">69.44114870729045</data>
+    </node>
+    <node id="Ab-LTMR.LGI2::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">Ab-LTMR.LGI2</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">595.480237125675</data>
+      <data key="d6">21.158501618891968</data>
+    </node>
+    <node id="C-LTMR.CDH9::HCN1">
+      <data key="d0">HCN1</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">372.77959765608716</data>
+      <data key="d6">-56.75296989940432</data>
+    </node>
+    <node id="C-LTMR.CDH9::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">457.95166171445555</data>
+      <data key="d6">2.6028004400460505</data>
+    </node>
+    <node id="C-LTMR.CDH9::NDRG2">
+      <data key="d0">NDRG2</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">370.25113561376253</data>
+      <data key="d6">-120.8987731816275</data>
+    </node>
+    <node id="C-LTMR.CDH9::PYGB">
+      <data key="d0">PYGB</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">300.5438459836095</data>
+      <data key="d6">-118.2944223989647</data>
+    </node>
+    <node id="C-LTMR.CDH9::SDR16C5">
+      <data key="d0">SDR16C5</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">304.9976195121218</data>
+      <data key="d6">0.6547899416844416</data>
+    </node>
+    <node id="C-LTMR.CDH9::SERPINA1">
+      <data key="d0">SERPINA1</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">312.4501979723187</data>
+      <data key="d6">-56.393221798431135</data>
+    </node>
+    <node id="C-LTMR.CDH9::TBC1D22B">
+      <data key="d0">TBC1D22B</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">273.68071209985163</data>
+      <data key="d6">30.261919847929494</data>
+    </node>
+    <node id="C-LTMR.CDH9::ZFP41">
+      <data key="d0">ZFP41</data>
+      <data key="d1">C-LTMR.CDH9</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">286.8666314274605</data>
+      <data key="d6">-136.32504128499386</data>
+    </node>
+    <node id="global_ppi::FMR1">
+      <data key="d0">FMR1</data>
+      <data key="d1">global_ppi</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">499.4922854521802</data>
+      <data key="d6">-111.98815635719575</data>
+    </node>
+    <node id="global_ppi::HCN1">
+      <data key="d0">HCN1</data>
+      <data key="d1">global_ppi</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">492.5337986237426</data>
+      <data key="d6">-75.97065473811615</data>
+    </node>
+    <node id="global_ppi::HCN2">
+      <data key="d0">HCN2</data>
+      <data key="d1">global_ppi</data>
+      <data key="d2">Cluster2-111</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+      <data key="d5">547.8936081103593</data>
+      <data key="d6">9.398897329194883</data>
+    </node>
+    <node id="C-NP.SST::C3">
+      <data key="d0">C3</data>
+      <data key="d1">C-NP.SST</data>
+      <data key="d2">Cluster5-96</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">385.40184780796227</data>
+      <data key="d6">325.107149318688</data>
+    </node>
+    <node id="C-NP.SST::CFH">
+      <data key="d0">CFH</data>
+      <data key="d1">C-NP.SST</data>
+      <data key="d2">Cluster5-96</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">364.8096177540729</data>
+      <data key="d6">404.1811494582165</data>
+    </node>
+    <node id="C-NP.SST::MATN2">
+      <data key="d0">MATN2</data>
+      <data key="d1">C-NP.SST</data>
+      <data key="d2">Cluster5-96</data>
+      <data key="d3">True</data>
+      <data key="d4">False</data>
+      <data key="d5">282.5688932501495</data>
+      <data key="d6">357.75414857032143</data>
+    </node>
+    <node id="C-NP.SST::RHBDD1">
+      <data key="d0">RHBDD1</data>
+      <data key="d1">C-NP.SST</data>
+      <data key="d2">Cluster5-96</data>
+      <data key="d3">True</data>
+      <data key="d4">False</data>
+      <data key="d5">313.66034971654756</data>
+      <data key="d6">268.90420332824874</data>
+    </node>
+    <node id="C-NP.SST::SERPING1">
+      <data key="d0">SERPING1</data>
+      <data key="d1">C-NP.SST</data>
+      <data key="d2">Cluster5-96</data>
+      <data key="d3">False</data>
+      <data key="d4">False</data>
+      <data key="d5">207.32105429458124</data>
+      <data key="d6">287.11169200548824</data>
+    </node>
+    <edge source="A-Propr.PCDH8::ALDH1A3" target="A-Propr.PCDH8::HCN1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::ALDH1A3" target="A-Propr.PCDH8::LIAS">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::ALDH1A3" target="A-Propr.PCDH8::PPP2R2B">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::GDPD1" target="A-Propr.PCDH8::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::GDPD1" target="A-Propr.PCDH8::TF">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN1" target="A-Propr.PCDH8::HCN2">
+      <data key="d7">intra</data>
+      <data key="d8">False</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN1" target="A-Propr.PCDH8::PEX5L">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN1" target="A-Propr.PCDH8::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN1" target="A-Propr.PCDH8::TF">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN1" target="global_ppi::HCN1">
+      <data key="d7">bipartite</data>
+      <data key="d8">False</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HDAC9" target="A-Propr.PCDH8::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::P2RX6" target="A-Propr.PCDH8::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::P2RX6" target="A-Propr.PCDH8::TF">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::PPP2R2B" target="A-Propr.PCDH8::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::PPP2R2B" target="A-Propr.PCDH8::TF">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::SERPINA1" target="A-Propr.PCDH8::SFXN4">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::SFXN4" target="A-Propr.PCDH8::TF">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-PEP.NTRK3_S100A16::HCN2" target="A-PEP.NTRK3_S100A16::HCN4">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-PEP.NTRK3_S100A16::HCN2" target="global_ppi::HCN2">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.HAPLN4::HCN2" target="global_ppi::HCN2">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="A-Propr.PCDH8::HCN2" target="global_ppi::HCN2">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="Ab-LTMR.LGI2::HCN2" target="global_ppi::HCN2">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="C-LTMR.CDH9::HCN2">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="C-LTMR.CDH9::NDRG2">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="C-LTMR.CDH9::PYGB">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="C-LTMR.CDH9::SDR16C5">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="C-LTMR.CDH9::SERPINA1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN1" target="global_ppi::HCN1">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::HCN2" target="global_ppi::HCN2">
+      <data key="d7">bipartite</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::PYGB" target="C-LTMR.CDH9::ZFP41">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-LTMR.CDH9::SDR16C5" target="C-LTMR.CDH9::TBC1D22B">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="global_ppi::FMR1" target="global_ppi::HCN1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="global_ppi::HCN1" target="global_ppi::HCN2">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::C3" target="C-NP.SST::CFH">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::C3" target="C-NP.SST::MATN2">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::C3" target="C-NP.SST::RHBDD1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::CFH" target="C-NP.SST::MATN2">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::CFH" target="C-NP.SST::RHBDD1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::MATN2" target="C-NP.SST::SERPING1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+    <edge source="C-NP.SST::RHBDD1" target="C-NP.SST::SERPING1">
+      <data key="d7">intra</data>
+      <data key="d8">True</data>
+    </edge>
+  </graph>
+</graphml>

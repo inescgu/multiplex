@@ -1,0 +1,104 @@
+================================================================================
+MULTIPLEX INTERACTOME FROM CELL-TYPE MARKERS - CONVERSION REPORT
+================================================================================
+
+SUMMARY STATISTICS
+--------------------------------------------------------------------------------
+Number of cell types: 22
+P-value threshold: 0.05
+Log2FC threshold: 0.0
+
+MARKER GENE STATISTICS
+  Total marker genes: 11,603
+  Marker genes in PPI: 10,757
+  Genes in multiplex: 10,757
+  Genes lost: 0
+  Gene retention: 100.0%
+
+EDGE STATISTICS
+  Total edges in multiplex: 151,060
+
+PER CELL TYPE STATISTICS
+--------------------------------------------------------------------------------
+Cell Type                                Markers      In PPI       In Layer     Node %    
+--------------------------------------------------------------------------------
+A-LTMR.TAC3                              3587         3297         3297         100.0%
+A-PEP.CHRNA7/SLC18A3                     2419         2292         2292         100.0%
+A-PEP.KIT                                3207         2938         2938         100.0%
+A-PEP.NTRK3/S100A16                      2472         2329         2329         100.0%
+A-PEP.SCGN/ADRA2C                        2236         2117         2117         100.0%
+A-Propr.EPHA3                            1104         1014         1014         100.0%
+A-Propr.HAPLN4                           2523         2390         2390         100.0%
+A-Propr.PCDH8                            1532         1388         1388         100.0%
+ATF3                                     1500         1424         1424         100.0%
+Ab-LTMR.CCKAR                            3176         2997         2997         100.0%
+Ab-LTMR.ETV1                             2538         2401         2401         100.0%
+Ab-LTMR.LGI2                             3034         2837         2837         100.0%
+Ab-LTMR.NSG2                             2229         2099         2099         100.0%
+C-LTMR.CDH9                              1888         1732         1732         100.0%
+C-NP.MRGPRX1/GFRA2                       2633         2461         2461         100.0%
+C-NP.MRGPRX1/MRGPRX4                     1889         1717         1717         100.0%
+C-NP.SST                                 3070         2849         2849         100.0%
+C-PEP.ADORA2B                            1641         1514         1514         100.0%
+C-PEP.TAC1/CACNG5                        2581         2452         2452         100.0%
+C-PEP.TAC1/CHRNA3                        2309         2185         2185         100.0%
+C-Thermo.RXFP1                           2285         2068         2068         100.0%
+C-Thermo.TRPM8                           1493         1368         1368         100.0%
+
+================================================================================
+SEED GENE ANALYSIS
+================================================================================
+
+SUMMARY
+--------------------------------------------------------------------------------
+Total seed genes: 408
+Seed genes in marker genes: 270
+Seed genes in PPI: 375
+Seed genes in both (before multiplex): 249
+Seed genes in multiplex (after): 249
+Seed genes lost: 159
+Seed gene recovery: 61.0%
+
+PER CELL TYPE SEED GENE STATISTICS
+--------------------------------------------------------------------------------
+Cell Type                                In Layer        % of Total      Connected   
+--------------------------------------------------------------------------------
+A-LTMR.TAC3                              54              13.2%           False       
+A-PEP.CHRNA7/SLC18A3                     68              16.7%           False       
+A-PEP.KIT                                65              15.9%           False       
+A-PEP.NTRK3/S100A16                      81              19.9%           False       
+A-PEP.SCGN/ADRA2C                        67              16.4%           False       
+A-Propr.EPHA3                            35              8.6%           False       
+A-Propr.HAPLN4                           59              14.5%           False       
+A-Propr.PCDH8                            36              8.8%           False       
+ATF3                                     43              10.5%           False       
+Ab-LTMR.CCKAR                            77              18.9%           False       
+Ab-LTMR.ETV1                             55              13.5%           False       
+Ab-LTMR.LGI2                             63              15.4%           False       
+Ab-LTMR.NSG2                             53              13.0%           False       
+C-LTMR.CDH9                              43              10.5%           False       
+C-NP.MRGPRX1/GFRA2                       62              15.2%           False       
+C-NP.MRGPRX1/MRGPRX4                     51              12.5%           False       
+C-NP.SST                                 63              15.4%           False       
+C-PEP.ADORA2B                            28              6.9%           False       
+C-PEP.TAC1/CACNG5                        54              13.2%           False       
+C-PEP.TAC1/CHRNA3                        66              16.2%           False       
+C-Thermo.RXFP1                           41              10.0%           False       
+C-Thermo.TRPM8                           40              9.8%           False       
+
+================================================================================
+INTERPRETATION GUIDE
+================================================================================
+
+Gene Retention:
+  Current: 100.0%
+  Status: ✓ EXCELLENT - Most genes retained
+
+Seed Gene Recovery:
+  Current: 61.0%
+  Status: ✓ GOOD - Majority of seed genes recovered
+
+Where genes are lost:
+  1. Marker filtering: Genes not meeting p-value/log2FC thresholds
+  2. PPI filtering: Marker genes not in PPI network
+  3. Connectivity: Genes with no edges in the subgraph

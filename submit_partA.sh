@@ -13,9 +13,9 @@
 #
 # Alternative builds (see the BUILD block in run_env.sh):
 #   BUILD=pseudobulk_nonspec bash submit_partA.sh
-# runs only the chain + step6b (the other launchers still point at the canonical
-# build), skips 7b, and records job IDs in slurm_logs/partA_jobs_<BUILD>.txt so
-# submit_partB.sh never picks them up.
+# runs the same steps into *_<tag> output folders (see BUILD_TAG in run_env.sh),
+# skips 7b (~17 h), and records job IDs in slurm_logs/partA_jobs_<BUILD>.txt, which
+# BUILD=<same> bash submit_partB.sh reads.
 # Run with bash, not sbatch: this script calls sbatch itself.
 set -euo pipefail
 cd /lisc/home/user/gerardursin/multiplex/
@@ -24,7 +24,6 @@ CANON=0; [ "$BUILD" = pseudobulk ] && CANON=1
 
 CHAIN=(step2_buildcoex step1 step2 step3 step3b step5 step4 step6)
 AFTER6=(step6b step6c step6d step6e step7_top step7c step7d step7dn)
-[ "$CANON" -eq 1 ] || AFTER6=(step6b)
 FROM=${FROM:-${CHAIN[0]}}
 [[ " ${CHAIN[*]} " == *" $FROM "* ]] || { echo "FROM must be one of: ${CHAIN[*]}"; exit 1; }
 
@@ -41,7 +40,9 @@ if [ "$CANON" -eq 0 ]; then
     RES=([step1]="--mem=40G" [step2]="--mem=40G" [step3]="--mem=40G --time=6:00:00"
          [step3b]="--mem=80G --time=24:00:00" [step5]="--mem=60G --time=24:00:00"
          [step4]="--mem=80G --time=24:00:00" [step6]="--mem=80G --time=96:00:00"
-         [step6b]="--mem=80G --time=12:00:00")
+         [step6b]="--mem=80G --time=12:00:00" [step6d]="--mem=80G --time=48:00:00"
+         [step7_top]="--mem=60G --time=12:00:00" [step7c]="--mem=60G" [step7d]="--mem=40G"
+         [step7dn]="--mem=40G")
 fi
 
 mkdir -p slurm_logs
@@ -69,5 +70,6 @@ else
     printf "%s\n" "${IDS[@]}" > slurm_logs/partA_jobs_${BUILD}.txt
     echo
     echo "Part A ($BUILD) submitted from $FROM (${#IDS[@]} jobs in slurm_logs/partA_jobs_${BUILD}.txt)."
-    echo "When they're done:  sbatch 13_specificity_comparison/compare_builds.sh"
+    echo "When they're done:  BUILD=$BUILD bash submit_partB.sh"
+    echo "                    BUILD_B=$BUILD sbatch 13_specificity_comparison/compare_builds.sh"
 fi

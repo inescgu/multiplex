@@ -9,6 +9,7 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 echo "Step 8: Spectral clustering + component diagnostics"
 echo "Running on host: $(hostname)"
@@ -24,23 +25,23 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
-REF_GRAPH=06_disease_module/disease_module_output_pseudobulk/module_graph.pkl
+REF_GRAPH=$BUILD_MODULE/module_graph.pkl
 echo ""
 echo "=== Step 8f: module_with_ppi ==="
 python step8f_null_models.py \
-      --ref-graph 06_disease_module/disease_module_output_pseudobulk/module_graph.pkl \
+      --ref-graph $BUILD_MODULE/module_graph.pkl \
       --mode sos --sample-p 0.4 --K 3 --force-k 2 --degree-normalize \
-      --full-ref-graph 04_multixrank_prep/multixrank_hetero_input_pseudobulk/gene_reference_graph.pkl \
+      --full-ref-graph $BUILD_WDIR/gene_reference_graph.pkl \
       --n-permutation 100 --n-population 100 --n-jobs 2 \
-      --out-dir 08_spectral_analysis/module_with_ppi/diagnostics \
+      --out-dir 08_spectral_analysis${BUILD_TAG}/module_with_ppi/diagnostics \
       --label with_ppi
 
 python step8f_null_models.py \
-      --ref-graph 06_disease_module/disease_module_output_pseudobulk/module_graph.pkl \
+      --ref-graph $BUILD_MODULE/module_graph.pkl \
       --mode sos --sample-p 0.4 --K 3 --force-k 2 --degree-normalize \
-      --full-ref-graph 04_multixrank_prep/multixrank_hetero_input_pseudobulk/gene_reference_graph.pkl \
+      --full-ref-graph $BUILD_WDIR/gene_reference_graph.pkl \
       --n-permutation 100 --n-population 100 --n-jobs 2 \
-      --out-dir 08_spectral_analysis/module_no_ppi/diagnostics \
+      --out-dir 08_spectral_analysis${BUILD_TAG}/module_no_ppi/diagnostics \
       --exclude-ppi-layer \
       --label no_ppi
 

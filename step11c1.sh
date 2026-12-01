@@ -19,7 +19,7 @@ guard "$RUN_DIR/consensus.pkl"
 snapshot "$RUN_DIR"
 
 python step11c_phase1_consensus.py \
-    --ensemble 11_hidef_module/ensemble.pkl \
+    --ensemble $HIDEF_DIR/ensemble.pkl \
     --output "$RUN_DIR/consensus.pkl" \
     --minsize $MINSIZE --jaccard $JACCARD --chi $CHI \
     --consensus-p $CONSENSUS_P --neighbors $NEIGHBORS

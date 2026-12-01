@@ -8,6 +8,7 @@
 #SBATCH --cpus-per-task=1
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 echo "Step 9: Marchenko-Pastur analysis"
 echo "Running on host: $(hostname)"
 echo "Starting at: $(date)"
@@ -19,8 +20,8 @@ mkdir -p slurm_logs
 # gone -- see step8_spectral_clustering.slurm's comment for why. Point
 # --ref-graph at the same gene_reference_graph.pkl used there.
 python step9_multiplex_marchenko_pastur.py \
-    --module-graph 06_disease_module/disease_module_output_pseudobulk/module_graph.pkl \
-    --out-dir 09_marchenko_pastur \
+    --module-graph $BUILD_MODULE/module_graph.pkl \
+    --out-dir 09_marchenko_pastur${BUILD_TAG} \
     --omega-sweep 0.1 1.0 5.0 \
     --min-celltypes-present 3 \
     --frac-minority-threshold 0.6 \

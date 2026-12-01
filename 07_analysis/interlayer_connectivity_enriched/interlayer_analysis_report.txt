@@ -1,0 +1,147 @@
+==============================================================================
+INTER-CELL-TYPE CONNECTIVITY REPORT
+==============================================================================
+wdir: 04_multixrank_prep/multixrank_hetero_input_pseudobulk_enriched
+excluded multiplexes: ['global_ppi']
+cell-type layers analysed: 22
+non-identity bipartite edges: 23,404 across 231 cell-type pairs
+
+EDGE CLASSES (mutually exclusive, priority scored_lr > flat_lr_only > reactome > other)
+  scored_lr           5,849  ( 25.0%)
+  flat_lr_only       17,555  ( 75.0%)
+  reactome                0  (  0.0%)
+  other                   0  (  0.0%)
+  note: flat_lr_only edges exist wherever ligand and receptor are both in the two layers;
+  with expression-based layers they mostly track layer size. scored_lr is the
+  cell-type-specific signal.
+
+TOP 10 CELL-TYPE PAIRS BY SCORED-LR EDGES
+  A-PEP.KIT                <-> Ab-LTMR.LGI2             scored     64 | flat     77 | density    7.68/1e6
+  ATF3                     <-> C-NP.MRGPRX1_MRGPRX4     scored     57 | flat    101 | density   23.31/1e6
+  Ab-LTMR.LGI2             <-> C-NP.MRGPRX1_MRGPRX4     scored     57 | flat     86 | density   11.70/1e6
+  A-LTMR.TAC3              <-> Ab-LTMR.LGI2             scored     56 | flat     59 | density    5.99/1e6
+  A-PEP.CHRNA7_SLC18A3     <-> Ab-LTMR.CCKAR            scored     55 | flat     75 | density    8.01/1e6
+  ATF3                     <-> C-NP.SST                 scored     55 | flat    128 | density   13.56/1e6
+  C-LTMR.CDH9              <-> C-NP.MRGPRX1_MRGPRX4     scored     54 | flat     81 | density   18.16/1e6
+  Ab-LTMR.LGI2             <-> C-PEP.TAC1_CACNG5        scored     54 | flat     60 | density    7.76/1e6
+  C-NP.MRGPRX1_MRGPRX4     <-> C-Thermo.RXFP1           scored     52 | flat     76 | density   14.64/1e6
+  A-PEP.NTRK3_S100A16      <-> C-LTMR.CDH9              scored     51 | flat    107 | density   12.64/1e6
+
+SCORED LR, OUTGOING (sender) vs INCOMING (receiver) PER CELL TYPE
+  A-Propr.EPHA3            out    340 | in    267
+  A-Propr.HAPLN4           out    327 | in    164
+  A-Propr.PCDH8            out    301 | in    245
+  Ab-LTMR.CCKAR            out    271 | in    296
+  Ab-LTMR.ETV1             out    137 | in     43
+  Ab-LTMR.LGI2             out    410 | in    373
+  Ab-LTMR.NSG2             out    268 | in    152
+  A-LTMR.TAC3              out    312 | in    244
+  A-PEP.CHRNA7_SLC18A3     out    379 | in    217
+  A-PEP.KIT                out    224 | in    414
+  A-PEP.NTRK3_S100A16      out    288 | in    258
+  A-PEP.SCGN_ADRA2C        out    225 | in    180
+  C-LTMR.CDH9              out    257 | in    337
+  C-PEP.ADORA2B            out    159 | in    378
+  C-PEP.TAC1_CACNG5        out    224 | in    190
+  C-PEP.TAC1_CHRNA3        out    193 | in    245
+  C-NP.MRGPRX1_GFRA2       out    171 | in    235
+  C-NP.MRGPRX1_MRGPRX4     out    262 | in    398
+  C-Thermo.RXFP1           out    259 | in    234
+  C-Thermo.TRPM8           out    267 | in    248
+  C-NP.SST                 out    272 | in    385
+  ATF3                     out    293 | in    336
+
+FIBER-TYPE LEVEL
+  A-fiber    <-> C-fiber    total   10,988 | scored   2,790 | scored density   39.93/1e6
+  A-fiber    <-> A-fiber    total    6,570 | scored   1,629 | scored density   21.03/1e6
+  C-fiber    <-> C-fiber    total    3,844 | scored     802 | scored density   12.72/1e6
+  A-fiber    <-> ATF3       total    1,062 | scored     319 | scored density   25.45/1e6
+  ATF3       <-> C-fiber    total      940 | scored     309 | scored density   27.33/1e6
+
+SCORED LR EDGES BY METHOD (unique cell-type-pair x gene-pair)
+  liana_consensus         5,727
+  neuronchat                122
+
+NEURONCHAT EDGES BY LIGAND TYPE
+  Synaptic adhesion molecule         75
+  Neuropeptide                       47
+
+GENE SHARING ACROSS LAYERS
+  unique genes: 10,757 | in all 22 layers: 0 | in exactly 1 layer: 1,026
+    layer-specific genes in A-Propr.EPHA3                8
+    layer-specific genes in A-Propr.HAPLN4              24
+    layer-specific genes in A-Propr.PCDH8               25
+    layer-specific genes in Ab-LTMR.CCKAR               41
+    layer-specific genes in Ab-LTMR.ETV1                 6
+    layer-specific genes in Ab-LTMR.LGI2                88
+    layer-specific genes in Ab-LTMR.NSG2                 3
+    layer-specific genes in A-LTMR.TAC3                125
+    layer-specific genes in A-PEP.CHRNA7_SLC18A3        46
+    layer-specific genes in A-PEP.KIT                   96
+    layer-specific genes in A-PEP.NTRK3_S100A16         23
+    layer-specific genes in A-PEP.SCGN_ADRA2C            6
+    layer-specific genes in C-LTMR.CDH9                 20
+    layer-specific genes in C-PEP.ADORA2B               11
+    layer-specific genes in C-PEP.TAC1_CACNG5           93
+    layer-specific genes in C-PEP.TAC1_CHRNA3           58
+    layer-specific genes in C-NP.MRGPRX1_GFRA2          64
+    layer-specific genes in C-NP.MRGPRX1_MRGPRX4        55
+    layer-specific genes in C-Thermo.RXFP1              75
+    layer-specific genes in C-Thermo.TRPM8              29
+    layer-specific genes in C-NP.SST                   106
+    layer-specific genes in ATF3                        24
+
+TOP 25 GENES BY NUMBER OF CELL-TYPE PAIRS WITH A SCORED-LR EDGE
+   1. CALM3             132
+   2. CALM2             120
+   3. SPP1              105
+   4. CACNA1C            97
+   5. CALM1              90
+   6. ITGB1              88
+   7. FGFR1              84
+   8. CD44               83
+   9. LRRC4B             77
+  10. NTRK3              76
+  11. NRG1               75
+  12. ITGB5              73
+  13. NCAM1              71
+  14. SLIT2              69
+  15. PTPRF              67
+  16. NRP2               65
+  17. CD99               65
+  18. ITGAV              63
+  19. ADCYAP1            63
+  20. RTN4               62
+  21. PTH1R              62
+  22. PDE1C              62
+  23. SLIT1              61
+  24. GPC1               61
+  25. GRM7               58
+
+TOP 25 SHARED PATHWAYS BY CELL-TYPE-PAIR INVOLVEMENT
+   1. Signal Transduction                                           231
+   2. Developmental Biology                                         231
+   3. Nervous system development                                    229
+   4. Axon guidance                                                 229
+   5. Signaling by Receptor Tyrosine Kinases                        215
+   6. Disease                                                       215
+   7. L1CAM interactions                                            190
+   8. Extracellular matrix organization                             182
+   9. Infectious disease                                            166
+  10. Integrin cell surface interactions                            165
+  11. Signaling by GPCR                                             162
+  12. Semaphorin interactions                                       161
+  13. Signaling by WNT                                              157
+  14. Other semaphorin interactions                                 151
+  15. GPCR ligand binding                                           148
+  16. Diseases of signal transduction by growth factor receptors a  144
+  17. Axonal growth inhibition (RHOA activation)                    138
+  18. Death Receptor Signaling                                      138
+  19. p75NTR regulates axonogenesis                                 138
+  20. p75 NTR receptor-mediated signalling                          138
+  21. Viral Infection Pathways                                      135
+  22. Protein-protein interactions at synapses                      129
+  23. Non-integrin membrane-ECM interactions                        129
+  24. Neuronal System                                               129
+  25. Immune System                                                 129
+

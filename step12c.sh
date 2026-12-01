@@ -9,6 +9,7 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 
 echo "Running on host: $(hostname)"
@@ -19,8 +20,8 @@ echo "SLURM_JOB_ID: $SLURM_JOB_ID"
 module load Python/3.12.3-GCCcore-13.3.0   # general_env is built on 3.12.3
 source /lisc/data/scratch/menche/ines/general_env/bin/activate
 
-HUB_REMOVAL_DIR=12_hub_removal/hub_removal
-PLOT_DIR=12_hub_removal/plots
+HUB_REMOVAL_DIR=12_hub_removal${BUILD_TAG}/hub_removal
+PLOT_DIR=12_hub_removal${BUILD_TAG}/plots
 
 mkdir -p "${PLOT_DIR}"
 

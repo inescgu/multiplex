@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d6" for="node" attr.name="highlight" attr.type="boolean" />
+  <key id="d5" for="node" attr.name="n_submodules" attr.type="long" />
+  <key id="d4" for="node" attr.name="layer" attr.type="string" />
+  <key id="d3" for="node" attr.name="y" attr.type="double" />
+  <key id="d2" for="node" attr.name="x" attr.type="double" />
+  <key id="d1" for="node" attr.name="label" attr.type="string" />
+  <key id="d0" for="node" attr.name="kind" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="M:Cluster2-137">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-137</data>
+      <data key="d2">3.061616997868383e-14</data>
+      <data key="d3">-500.0</data>
+      <data key="d4">A-Propr.PCDH8</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-111">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-111</data>
+      <data key="d2">433.01270189221935</data>
+      <data key="d3">249.99999999999991</data>
+      <data key="d4">C-LTMR.CDH9</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster5-96">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster5-96</data>
+      <data key="d2">-433.01270189221924</data>
+      <data key="d3">250.00000000000017</data>
+      <data key="d4">C-NP.SST</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:HCN1">
+      <data key="d0">gene</data>
+      <data key="d1">HCN1</data>
+      <data key="d2">286.5412863457378</data>
+      <data key="d3">-183.01390990667866</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="G:TF">
+      <data key="d0">gene</data>
+      <data key="d1">TF</data>
+      <data key="d2">2.4492935982947064e-14</data>
+      <data key="d3">-400.0</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:HCN2">
+      <data key="d0">gene</data>
+      <data key="d1">HCN2</data>
+      <data key="d2">333.794008966203</data>
+      <data key="d3">220.4122491565983</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="G:HCN4">
+      <data key="d0">gene</data>
+      <data key="d1">HCN4</data>
+      <data key="d2">326.47389554665756</data>
+      <data key="d3">163.21701972095352</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="G:MATN2">
+      <data key="d0">gene</data>
+      <data key="d1">MATN2</data>
+      <data key="d2">-357.77961155798084</data>
+      <data key="d3">178.86796681748348</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:RHBDD1">
+      <data key="d0">gene</data>
+      <data key="d1">RHBDD1</data>
+      <data key="d2">-304.58703318166016</data>
+      <data key="d3">201.1261773553961</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <edge source="M:Cluster2-137" target="G:HCN1" />
+    <edge source="M:Cluster2-137" target="G:TF" />
+    <edge source="M:Cluster2-111" target="G:HCN1" />
+    <edge source="M:Cluster2-111" target="G:HCN2" />
+    <edge source="M:Cluster2-111" target="G:HCN4" />
+    <edge source="M:Cluster5-96" target="G:MATN2" />
+    <edge source="M:Cluster5-96" target="G:RHBDD1" />
+  </graph>
+</graphml>

@@ -16,7 +16,7 @@ module load Python/3.10.4-GCCcore-11.3.0
 source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 
 SL=../og_gene_set
-SL_PPI=${SL_PPI:-combined26}     # single-layer network; ppi20261028 once og_gene_set is rerun on it
+SL_PPI=${SL_PPI:-ppi20261028}    # single-layer network (combined26 = pre-2026-10-28 PPI)
 OUT="$RUN_DIR/compare_singlelayer"
 snapshot "$OUT"
 

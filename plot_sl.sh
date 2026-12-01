@@ -20,9 +20,11 @@ python -c "import igraph, networkx, pandas, matplotlib; print('igraph', igraph._
     echo "ERROR: hidef_env is missing one of igraph/networkx/pandas/matplotlib"; exit 1; }
 
 SL=../og_gene_set
-SL_PPI=${SL_PPI:-combined26}     # single-layer network; ppi20261028 once og_gene_set is rerun on it
+SL_PPI=${SL_PPI:-ppi20261028}    # single-layer network (combined26 = pre-2026-10-28 PPI)
 OUT="$RUN_DIR/compare_singlelayer"      # same folder compare_ml_sl.sbatch wrote matched_pairs.csv to
-SL_CLUSTER=${SL_CLUSTER:-6}             # override at submit time: sbatch --export=ALL,SL_CLUSTER=29 plot_sl_decomposition.sbatch
+SL_CLUSTER=${SL_CLUSTER:-11}            # on ppi20261028: 11 = HCN1/2/4 module (Orphanet AApoAII amyloidosis); 7 = old combined26 SL 6
+HIGHLIGHT=${HIGHLIGHT:-"HCN1 HCN2 HCN4"}   # genes to highlight; override: HIGHLIGHT="EBP SCN3B" SL_CLUSTER=7 sbatch ...
+STEPS=${STEPS:-"bubbles none HCN1 HCN1,HCN2,HCN4"}  # animation frames (comma = highlight together)
 
 [ -f "$OUT/matched_pairs.csv" ] || { echo "ERROR: $OUT/matched_pairs.csv not found -- run compare_ml_sl.sbatch first"; exit 1; }
 snapshot "$OUT/figures_SL${SL_CLUSTER}"
@@ -35,9 +37,9 @@ python plot_sl_module_decomposition.py \
     --supra-graph 11_hidef_module/supra_graph.pkl \
     --sl-communities $SL/output/${SL_PPI}/hidef/hidef_communities.pkl \
     --sl-network $SL/output/${SL_PPI}/rwr/module_graph.pkl \
-    --highlight OPRM1 KCNJ6 \
+    --highlight $HIGHLIGHT \
     --frames \
-    --steps bubbles none OPRM1 OPRM1,KCNJ6 \
+    --steps $STEPS \
     --max-partner-labels 30 \
     --out-dir "$OUT/figures_SL${SL_CLUSTER}"
 # optional extras (append before --out-dir):

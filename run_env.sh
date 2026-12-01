@@ -11,6 +11,7 @@ guard() { if [ -e "$1" ]; then echo "REFUSING: $1 already exists (rename it or c
 # BUILD picks which multiplex those launchers build/read. Default = canonical.
 #   pseudobulk          cell-type-SPECIFIC + reliably expressed layers (marker log2FC > 0.25, FDR < 0.05)
 #   pseudobulk_nonspec  reliably expressed layers, no specificity filter
+#   pseudobulk_enriched reliably expressed + enriched in the type (marker log2FC > 0, FDR < 0.05)
 # Run a non-default build with:  BUILD=pseudobulk_nonspec bash submit_partA.sh
 export BUILD=${BUILD:-pseudobulk}
 case "$BUILD" in
@@ -20,9 +21,19 @@ case "$BUILD" in
     pseudobulk_nonspec)
         BUILD_MXR=05_multixrank_results/multixrank_${BUILD}_results
         BUILD_LAYER_FILTER="" ;;
+    pseudobulk_enriched)
+        BUILD_MXR=05_multixrank_results/multixrank_${BUILD}_results
+        BUILD_LAYER_FILTER="--log2fc-threshold 0 --p-val-threshold 0.05" ;;
     *) echo "Unknown BUILD=$BUILD (see run_env.sh)"; return 1 2>/dev/null || exit 1 ;;
 esac
 export BUILD_MXR BUILD_LAYER_FILTER
 export BUILD_LAYERS=02_hdrg_multiplex/multiplex_2025hdrg_${BUILD}
 export BUILD_WDIR=04_multixrank_prep/multixrank_hetero_input_${BUILD}
 export BUILD_MODULE=06_disease_module/disease_module_output_${BUILD}
+
+# Downstream outputs (6c-12): the canonical build keeps the original folder names;
+# other builds append a tag, e.g. 08_spectral_analysis_enriched, 12_hub_removal_enriched.
+export BUILD_TAG=""
+[ "$BUILD" = pseudobulk ] || BUILD_TAG="_${BUILD#pseudobulk_}"
+export HIDEF_DIR=11_hidef_module${BUILD_TAG}
+[ "$BUILD" = pseudobulk ] || export RUN_DIR=$HIDEF_DIR/results_cpm   # canonical keeps the RUN_DIR set above

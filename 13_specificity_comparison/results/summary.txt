@@ -1,11 +1,28 @@
 Build comparison: A = pseudobulk   vs   B = pseudobulk_nonspec
 ======================================================================
 
+0. SPECIFICITY CRITERION SWEEP
+  Each criterion is added on top of expression, detection and reproducibility.
+  Jaccard = mean over cell-type pairs; edges = PPI edges within each layer
+  (not between-layer edges), genes restricted to the PPI, before step 1's LCC filter.
+
+                                           criterion median_genes_per_layer smallest_layer node_jaccard_mean edge_jaccard_mean layer_edges
+                        None: all reliably expressed                  9,255          6,786              0.84             0.786   2,549,494
+      Not depleted: drop log2FC < -0.25 & FDR < 0.05                  6,606          4,752              0.49             0.315   1,308,000
+Not depleted, stricter: drop log2FC < 0 & FDR < 0.05                  5,908          4,511              0.43             0.255   1,107,361
+                    Enriched: log2FC > 0, FDR < 0.05                  2,238          1,014              0.14             0.049     151,060
+                Canonical: log2FC > 0.25, FDR < 0.05                  1,593          1,008              0.12             0.037      85,936
+                            log2FC > 0.5, FDR < 0.05                    766            407              0.08             0.020      20,152
+                              log2FC > 1, FDR < 0.05                    242             82              0.06             0.014       2,057
+
 1. LAYERS (22 neuron types)
   median genes per layer   pseudobulk: 1593   pseudobulk_nonspec: 9255
   total layer edges        pseudobulk: 85,936   pseudobulk_nonspec: 2,549,494
   mean Jaccard between cell types (how alike layers are)   pseudobulk: 0.118   pseudobulk_nonspec: 0.841
   median fraction of A-layer genes also in the B layer: 1.000
+  mean EDGE Jaccard between cell types (how alike layer wiring is)   pseudobulk: 0.037   pseudobulk_nonspec: 0.786
+  median fraction of A-layer edges also in the B layer: 1.000
+  median edge Jaccard of the same cell type, A vs B: 0.029
 
 2. MULTIXRANK GENE RANKING (aggregated, max over cell types)
   genes scored in both: 18,429   Spearman rho: 0.848
@@ -16,6 +33,8 @@ Build comparison: A = pseudobulk   vs   B = pseudobulk_nonspec
         pseudobulk               408                   247                   840                         14          6956          2992                 22
 pseudobulk_nonspec               408                   265                  4137                          0          8894           802                 22
   module genes: shared 665, only pseudobulk 2327, only pseudobulk_nonspec 137   (Jaccard 0.213)
+  module edges, cell-type nodes (pseudobulk 28,521, pseudobulk_nonspec 111,320): Jaccard 0.059
+  module edges collapsed to gene pairs (pseudobulk 12,795, pseudobulk_nonspec 5,290, shared 2,611): Jaccard 0.169
   shared                       n=  665  seeds= 241  median n_ct_specific=4  median n_ct_expressed=22  median mean_cpm=70.2
   only_pseudobulk              n= 2327  seeds=   6  median n_ct_specific=4  median n_ct_expressed=22  median mean_cpm=46.0
   only_pseudobulk_nonspec      n=  137  seeds=  24  median n_ct_specific=1  median n_ct_expressed=22  median mean_cpm=58.6

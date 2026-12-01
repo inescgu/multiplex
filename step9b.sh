@@ -8,6 +8,7 @@
 #SBATCH --cpus-per-task=1
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 echo "Step 9: Marchenko-Pastur analysis"
 echo "Running on host: $(hostname)"
 echo "Starting at: $(date)"
@@ -21,8 +22,8 @@ source /lisc/data/scratch/menche/ines/multixrank_env/bin/activate
 for OM in 0.1 1.0 5.0; do
     echo "--- omega=$OM"
     python step9b_permutation_test_bridges.py \
-        --bridges-csv 09_marchenko_pastur/omega_$OM/multiplex_bridges.csv \
-        --out-dir 09_marchenko_pastur/omega_$OM/permutation_test \
+        --bridges-csv 09_marchenko_pastur${BUILD_TAG}/omega_$OM/multiplex_bridges.csv \
+        --out-dir 09_marchenko_pastur${BUILD_TAG}/omega_$OM/permutation_test \
         --min-celltypes-present 3 \
         --frac-minority-threshold 0.6 \
         --n-perm 10000

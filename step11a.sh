@@ -16,11 +16,11 @@ echo "Starting at: $(date)"
 module load Python/3.10.4-GCCcore-11.3.0
 source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 
-snapshot 11_hidef_module
+snapshot $HIDEF_DIR
 
 python step11a_supragraph.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
-    --module-csv 06_disease_module/disease_module_output_pseudobulk/disease_module.csv \
-    --output 11_hidef_module/supra_graph.pkl
+    --wdir $BUILD_WDIR \
+    --module-csv $BUILD_MODULE/disease_module.csv \
+    --output $HIDEF_DIR/supra_graph.pkl
     
 echo "Finished at: $(date)"

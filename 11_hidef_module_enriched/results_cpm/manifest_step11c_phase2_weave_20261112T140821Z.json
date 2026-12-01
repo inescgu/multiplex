@@ -1,0 +1,65 @@
+{
+  "script": "step11c_phase2_weave.py",
+  "full_command": "step11c_phase2_weave.py --consensus 11_hidef_module_enriched/results_cpm/consensus.pkl --output-prefix 11_hidef_module_enriched/results_cpm/heterogeneous_hidef_faithful_cpm --cutoff 0.75",
+  "args": {
+    "consensus": "11_hidef_module_enriched/results_cpm/consensus.pkl",
+    "output_prefix": "11_hidef_module_enriched/results_cpm/heterogeneous_hidef_faithful_cpm",
+    "cutoff": 0.75,
+    "iter": false,
+    "skipgml": false
+  },
+  "inputs": {
+    "11_hidef_module_enriched/results_cpm/consensus.pkl": {
+      "size": 49344556,
+      "mtime": "2026-11-12T14:06:49.026534+00:00"
+    }
+  },
+  "timestamp_utc": "2026-11-12T14:08:21.393828+00:00",
+  "hostname": "node-d04.lisc",
+  "slurm_job_id": "7975319",
+  "git": {
+    "git_available": true,
+    "commit": "191f702609068768ce356e5b6aaaa111a74759ea",
+    "dirty": true,
+    "dirty_files": [
+      "M 13_specificity_comparison/compare_builds.py",
+      " M 13_specificity_comparison/results/summary.txt",
+      " M README.md",
+      " M run_env.sh",
+      " M step10.sh",
+      " M step11a.sh",
+      " M step11b.sh",
+      " M step11c1.sh",
+      " M step11d.sh",
+      " M step11e.sh",
+      " M step11f.sh",
+      " M step11g.sh",
+      " M step11preb.sh",
+      " M step12a.sh",
+      " M step12b_null.sh",
+      " M step12c.sh",
+      " M step12c_aggregate.sh",
+      " M step12d_tail.sh",
+      " M step12e_matched.sh",
+      " M step12f_aggregate.sh",
+      " M step12g.sh",
+      " M step6c.sh",
+      " M step6d.sh",
+      " M step6e.sh",
+      " M step7_top.sh",
+      " M step7b.sh",
+      " M step7c.sh",
+      " M step7d.sh",
+      " M step7dn.sh",
+      " M step8.sh",
+      " M step8ctd.sh",
+      " M step8f.sh",
+      " M step9.sh",
+      " M step9b.sh",
+      " M step9v.sh",
+      " M submit_partA.sh",
+      " M submit_partB.sh"
+    ],
+    "branch": "main"
+  }
+}

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="950.4pt" viewBox="0 0 1152 950.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T15:46:25.514099</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 950.4 
+L 1152 950.4 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 540.134501 313.791585 
+C 556.046815 313.791585 571.309544 307.469556 582.561249 296.217851 
+C 593.812954 284.966146 600.134983 269.703417 600.134983 253.791103 
+C 600.134983 237.878789 593.812954 222.61606 582.561249 211.364355 
+C 571.309544 200.11265 556.046815 193.79062 540.134501 193.79062 
+C 524.222187 193.79062 508.959458 200.11265 497.707753 211.364355 
+C 486.456048 222.61606 480.134018 237.878789 480.134018 253.791103 
+C 480.134018 269.703417 486.456048 284.966146 497.707753 296.217851 
+C 508.959458 307.469556 524.222187 313.791585 540.134501 313.791585 
+z
+" clip-path="url(#pd99bd59259)" style="fill: #4e79a7; opacity: 0.08; stroke: #4e79a7; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 611.865499 434.460958 
+C 631.056472 434.460958 649.464016 426.836304 663.034083 413.266237 
+C 676.60415 399.69617 684.228804 381.288626 684.228804 362.097653 
+C 684.228804 342.906681 676.60415 324.499137 663.034083 310.92907 
+C 649.464016 297.359003 631.056472 289.734349 611.865499 289.734349 
+C 592.674526 289.734349 574.266983 297.359003 560.696916 310.92907 
+C 547.126849 324.499137 539.502195 342.906681 539.502195 362.097653 
+C 539.502195 381.288626 547.126849 399.69617 560.696916 413.266237 
+C 574.266983 426.836304 592.674526 434.460958 611.865499 434.460958 
+z
+" clip-path="url(#pd99bd59259)" style="fill: #f28e2b; opacity: 0.08; stroke: #f28e2b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 569.782981 508.965214 
+C 580.511061 508.965214 590.801191 504.702903 598.387089 497.117005 
+C 605.972987 489.531107 610.235298 479.240977 610.235298 468.512897 
+C 610.235298 457.784817 605.972987 447.494688 598.387089 439.90879 
+C 590.801191 432.322892 580.511061 428.06058 569.782981 428.06058 
+C 559.054901 428.06058 548.764771 432.322892 541.178873 439.90879 
+C 533.592975 447.494688 529.330664 457.784817 529.330664 468.512897 
+C 529.330664 479.240977 533.592975 489.531107 541.178873 497.117005 
+C 548.764771 504.702903 559.054901 508.965214 569.782981 508.965214 
+z
+" clip-path="url(#pd99bd59259)" style="fill: #59a14f; opacity: 0.08; stroke: #59a14f; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4e79a7" transform="translate(575.428722 169.986243)">A-Propr.PCDH8</text>
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4e79a7" transform="translate(575.428722 182.359826)">Cluster2-137 · Proprioceptors</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #f28e2b" transform="translate(701.621898 352.560576)">C-LTMR.CDH9 (50%)</text>
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #f28e2b" transform="translate(701.621898 364.934158)">Cluster2-111 · Aß SA LTMRs</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #59a14f" transform="translate(609.21703 519.54083)">C-NP.SST</text>
+    <text style="font-weight: 700; font-size: 11.05px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #59a14f" transform="translate(609.21703 531.914413)">Cluster5-96 · no spatial term</text>
+   </g>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 700; font-size: 18.785px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="576" y="31.721307" transform="rotate(-0 576 31.721307)">Multiplex · SL 11 split into 3 neuron-type-specific sub-modules</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 13.8125px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #333333" x="576" y="925.699387" transform="rotate(-0 576 925.699387)">Each circle is one multiplex HiDeF cluster, labelled by neuron-type layer</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd99bd59259">
+   <rect x="343.367398" y="57.024" width="465.265204" height="608.256"/>
+  </clipPath>
+ </defs>
+</svg>

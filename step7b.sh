@@ -9,6 +9,7 @@
 
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 echo "Step 7b: Per-cell-type LCC significance analysis"
 echo "Host: $(hostname)"
@@ -18,11 +19,11 @@ module load Python/3.12.3-GCCcore-13.3.0   # general_env is built on 3.12.3
 source /lisc/data/scratch/menche/ines/general_env/bin/activate
 
 python step7b_layer_lcc_analysis.py \
-    --wdir 04_multixrank_prep/multixrank_hetero_input_pseudobulk \
+    --wdir $BUILD_WDIR \
     --seed-genes 00_inputs/seed_genes.csv \
     --pool-mode reference \
-    --output-dir 07b_layer_lcc_analysis \
-    --plots-dir 07b_layer_lcc_analysis/plots \
+    --output-dir 07b_layer_lcc_analysis${BUILD_TAG} \
+    --plots-dir 07b_layer_lcc_analysis${BUILD_TAG}/plots \
     --per-component
 
 echo "End: $(date)"

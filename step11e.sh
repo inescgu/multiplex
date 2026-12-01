@@ -22,7 +22,7 @@ source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 snapshot "$RUN_DIR/characterized"
 
 python step11e_characterize_clusters.py \
-    --supra-graph 11_hidef_module/supra_graph.pkl \
+    --supra-graph $HIDEF_DIR/supra_graph.pkl \
     --nodes-file "$RUN_DIR/heterogeneous_hidef_faithful_cpm.nodes" \
     --seed-genes 00_inputs/seed_genes.csv \
     --min-size 2 \

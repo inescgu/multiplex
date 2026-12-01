@@ -24,10 +24,10 @@ source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 snapshot "$RUN_DIR"
 
 python step11f_visualize_clusters.py \
-    --supra-graph 11_hidef_module/supra_graph.pkl \
+    --supra-graph $HIDEF_DIR/supra_graph.pkl \
     --char-prefix "$RUN_DIR/characterized/heterogeneous_hidef_faithful_cpm" \
     --seed-genes 00_inputs/seed_genes.csv \
     --output-dir "$RUN_DIR" \
-    --layout-cache 11_hidef_module/supra_graph_layout.pkl \
+    --layout-cache $HIDEF_DIR/supra_graph_layout.pkl \
     --layout-algo drl --top-n 40 --min-persistence-pct 75
 echo "Finished at: $(date)"

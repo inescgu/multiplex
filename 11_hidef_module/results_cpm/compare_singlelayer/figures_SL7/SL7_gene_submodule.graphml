@@ -1,0 +1,595 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d6" for="node" attr.name="highlight" attr.type="boolean" />
+  <key id="d5" for="node" attr.name="n_submodules" attr.type="long" />
+  <key id="d4" for="node" attr.name="layer" attr.type="string" />
+  <key id="d3" for="node" attr.name="y" attr.type="double" />
+  <key id="d2" for="node" attr.name="x" attr.type="double" />
+  <key id="d1" for="node" attr.name="label" attr.type="string" />
+  <key id="d0" for="node" attr.name="kind" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="M:Cluster3-36">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster3-36</data>
+      <data key="d2">3.061616997868383e-14</data>
+      <data key="d3">-500.0</data>
+      <data key="d4">A-PEP.CHRNA7_SLC18A3</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster4-21">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster4-21</data>
+      <data key="d2">232.3615860218843</data>
+      <data key="d3">-442.728012826605</data>
+      <data key="d4">A-PEP.NTRK3_S100A16</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-13">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-13</data>
+      <data key="d2">411.4919329468282</data>
+      <data key="d3">-284.0323733655779</data>
+      <data key="d4">A-Propr.HAPLN4</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster6-27">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster6-27</data>
+      <data key="d2">496.354437049027</data>
+      <data key="d3">-60.268340127661475</data>
+      <data key="d4">ATF3</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster3-28">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster3-28</data>
+      <data key="d2">467.5081213427074</data>
+      <data key="d3">177.30244352126775</data>
+      <data key="d4">Ab-LTMR.CCKAR</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-26">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-26</data>
+      <data key="d2">331.56132912039755</data>
+      <data key="d3">374.2553740855506</data>
+      <data key="d4">Ab-LTMR.NSG2</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster4-18">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster4-18</data>
+      <data key="d2">119.65783214377882</data>
+      <data key="d3">485.470908713026</data>
+      <data key="d4">C-LTMR.CDH9</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-23">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-23</data>
+      <data key="d2">-119.65783214377875</data>
+      <data key="d3">485.47090871302606</data>
+      <data key="d4">C-NP.SST</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster3-167">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster3-167</data>
+      <data key="d2">-331.5613291203975</data>
+      <data key="d3">374.25537408555067</data>
+      <data key="d4">C-PEP.ADORA2B</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-55">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-55</data>
+      <data key="d2">-467.50812134270734</data>
+      <data key="d3">177.30244352126792</data>
+      <data key="d4">C-PEP.TAC1_CACNG5</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster4-58">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster4-58</data>
+      <data key="d2">-496.354437049027</data>
+      <data key="d3">-60.26834012766164</data>
+      <data key="d4">C-PEP.TAC1_CHRNA3</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster3-63">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster3-63</data>
+      <data key="d2">-411.4919329468285</data>
+      <data key="d3">-284.0323733655775</data>
+      <data key="d4">C-Thermo.RXFP1</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="M:Cluster2-209">
+      <data key="d0">submodule</data>
+      <data key="d1">Cluster2-209</data>
+      <data key="d2">-232.36158602188416</data>
+      <data key="d3">-442.72801282660504</data>
+      <data key="d4">global_ppi</data>
+      <data key="d5">0</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:ERGIC3">
+      <data key="d0">gene</data>
+      <data key="d1">ERGIC3</data>
+      <data key="d2">2.4492935982947064e-14</data>
+      <data key="d3">-400.0</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:ORMDL2">
+      <data key="d0">gene</data>
+      <data key="d1">ORMDL2</data>
+      <data key="d2">263.6421509408365</data>
+      <data key="d3">-214.69237584807064</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:PTGES">
+      <data key="d0">gene</data>
+      <data key="d1">PTGES</data>
+      <data key="d2">84.3999644796475</data>
+      <data key="d3">-81.38179584392768</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:VAMP2">
+      <data key="d0">gene</data>
+      <data key="d1">VAMP2</data>
+      <data key="d2">-227.1731898565681</data>
+      <data key="d3">-252.96707653446066</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:C2CD2L">
+      <data key="d0">gene</data>
+      <data key="d1">C2CD2L</data>
+      <data key="d2">224.5667807615524</data>
+      <data key="d3">-331.01323384177994</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:HMOX2">
+      <data key="d0">gene</data>
+      <data key="d1">HMOX2</data>
+      <data key="d2">226.81950405998074</data>
+      <data key="d3">-119.91117811123698</data>
+      <data key="d4" />
+      <data key="d5">5</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:JAGN1">
+      <data key="d0">gene</data>
+      <data key="d1">JAGN1</data>
+      <data key="d2">162.25874536398257</data>
+      <data key="d3">-65.63277655628274</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:LPAR3">
+      <data key="d0">gene</data>
+      <data key="d1">LPAR3</data>
+      <data key="d2">169.62395779597554</data>
+      <data key="d3">-323.1914493634216</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:MGST3">
+      <data key="d0">gene</data>
+      <data key="d1">MGST3</data>
+      <data key="d2">334.71607489411747</data>
+      <data key="d3">-59.7088704253861</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:PLP1">
+      <data key="d0">gene</data>
+      <data key="d1">PLP1</data>
+      <data key="d2">15.18260831972418</data>
+      <data key="d3">-117.55723919153219</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:PRAF2">
+      <data key="d0">gene</data>
+      <data key="d1">PRAF2</data>
+      <data key="d2">144.8500794115267</data>
+      <data key="d3">-372.85178622942715</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMX2">
+      <data key="d0">gene</data>
+      <data key="d1">TMX2</data>
+      <data key="d2">338.49908115929867</data>
+      <data key="d3">-31.911942189571697</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:APOD">
+      <data key="d0">gene</data>
+      <data key="d1">APOD</data>
+      <data key="d2">-45.694789142577335</data>
+      <data key="d3">-336.9153992402476</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:CISD2">
+      <data key="d0">gene</data>
+      <data key="d1">CISD2</data>
+      <data key="d2">335.44838310712015</data>
+      <data key="d3">-55.44711237583743</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:DOLK">
+      <data key="d0">gene</data>
+      <data key="d1">DOLK</data>
+      <data key="d2">328.5053926282752</data>
+      <data key="d3">87.6596087952871</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:KCNA1">
+      <data key="d0">gene</data>
+      <data key="d1">KCNA1</data>
+      <data key="d2">331.31044938059574</data>
+      <data key="d3">76.37660722516904</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:LAPTM4B">
+      <data key="d0">gene</data>
+      <data key="d1">LAPTM4B</data>
+      <data key="d2">338.5044214688634</data>
+      <data key="d3">31.85524518866628</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:MFF">
+      <data key="d0">gene</data>
+      <data key="d1">MFF</data>
+      <data key="d2">329.19354635746254</data>
+      <data key="d3">-227.22589869246235</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:NRG1">
+      <data key="d0">gene</data>
+      <data key="d1">NRG1</data>
+      <data key="d2">70.09047795231442</data>
+      <data key="d3">-332.69704672632156</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:SLC7A1">
+      <data key="d0">gene</data>
+      <data key="d1">SLC7A1</data>
+      <data key="d2">336.81349485997856</data>
+      <data key="d3">46.43995779721592</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMEM14B">
+      <data key="d0">gene</data>
+      <data key="d1">TMEM14B</data>
+      <data key="d2">185.47326693555078</data>
+      <data key="d3">-112.88260490987905</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMEM237">
+      <data key="d0">gene</data>
+      <data key="d1">TMEM237</data>
+      <data key="d2">337.2793825164113</data>
+      <data key="d3">42.92572805845329</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMEM86A">
+      <data key="d0">gene</data>
+      <data key="d1">TMEM86A</data>
+      <data key="d2">329.23215771339244</data>
+      <data key="d3">84.88925919917018</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:CREB3L1">
+      <data key="d0">gene</data>
+      <data key="d1">CREB3L1</data>
+      <data key="d2">210.83430195914895</data>
+      <data key="d3">266.7375060193043</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:EBP">
+      <data key="d0">gene</data>
+      <data key="d1">EBP</data>
+      <data key="d2">5.824213917633463</data>
+      <data key="d3">93.97569258426695</data>
+      <data key="d4" />
+      <data key="d5">6</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:PLPP6">
+      <data key="d0">gene</data>
+      <data key="d1">PLPP6</data>
+      <data key="d2">397.0835496392216</data>
+      <data key="d3">-48.214672102129185</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:KCNJ6">
+      <data key="d0">gene</data>
+      <data key="d1">KCNJ6</data>
+      <data key="d2">-139.51452167255528</data>
+      <data key="d3">88.54174379180503</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="G:RPRM">
+      <data key="d0">gene</data>
+      <data key="d1">RPRM</data>
+      <data key="d2">-249.6238216116742</data>
+      <data key="d3">225.73766898451876</data>
+      <data key="d4" />
+      <data key="d5">4</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:SLC38A1">
+      <data key="d0">gene</data>
+      <data key="d1">SLC38A1</data>
+      <data key="d2">-222.04446615415858</data>
+      <data key="d3">171.32471482195345</data>
+      <data key="d4" />
+      <data key="d5">3</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMPPE">
+      <data key="d0">gene</data>
+      <data key="d1">TMPPE</data>
+      <data key="d2">-192.78149824223664</data>
+      <data key="d3">102.0563933614499</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:CYBC1">
+      <data key="d0">gene</data>
+      <data key="d1">CYBC1</data>
+      <data key="d2">-144.09892181544626</data>
+      <data key="d3">373.1427350647818</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:EMP1">
+      <data key="d0">gene</data>
+      <data key="d1">EMP1</data>
+      <data key="d2">-102.25519881394129</data>
+      <data key="d3">350.38389562809726</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:SCN3B">
+      <data key="d0">gene</data>
+      <data key="d1">SCN3B</data>
+      <data key="d2">-318.17371015454313</data>
+      <data key="d3">119.8561227743197</data>
+      <data key="d4" />
+      <data key="d5">5</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:SLC10A6">
+      <data key="d0">gene</data>
+      <data key="d1">SLC10A6</data>
+      <data key="d2">-156.77045074163527</data>
+      <data key="d3">301.70022501526995</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:STOM">
+      <data key="d0">gene</data>
+      <data key="d1">STOM</data>
+      <data key="d2">-79.22085859196778</data>
+      <data key="d3">392.07659400167137</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMEM120B">
+      <data key="d0">gene</data>
+      <data key="d1">TMEM120B</data>
+      <data key="d2">-41.80602037815721</data>
+      <data key="d3">362.59792699371724</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:GPX8">
+      <data key="d0">gene</data>
+      <data key="d1">GPX8</data>
+      <data key="d2">-339.7917841648606</data>
+      <data key="d3">11.89720194250676</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:PMP22">
+      <data key="d0">gene</data>
+      <data key="d1">PMP22</data>
+      <data key="d2">-381.8388992164113</data>
+      <data key="d3">119.15978786989888</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:TMEM179B">
+      <data key="d0">gene</data>
+      <data key="d1">TMEM179B</data>
+      <data key="d2">-332.9056188216645</data>
+      <data key="d3">149.66245005666786</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:VAMP3">
+      <data key="d0">gene</data>
+      <data key="d1">VAMP3</data>
+      <data key="d2">-335.744801027694</data>
+      <data key="d3">53.62302288079384</data>
+      <data key="d4" />
+      <data key="d5">2</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="G:BET1">
+      <data key="d0">gene</data>
+      <data key="d1">BET1</data>
+      <data key="d2">-397.0835496392216</data>
+      <data key="d3">-48.214672102129235</data>
+      <data key="d4" />
+      <data key="d5">1</data>
+      <data key="d6">False</data>
+    </node>
+    <edge source="M:Cluster3-36" target="G:ERGIC3" />
+    <edge source="M:Cluster3-36" target="G:ORMDL2" />
+    <edge source="M:Cluster3-36" target="G:PTGES" />
+    <edge source="M:Cluster3-36" target="G:VAMP2" />
+    <edge source="M:Cluster4-21" target="G:PTGES" />
+    <edge source="M:Cluster4-21" target="G:C2CD2L" />
+    <edge source="M:Cluster4-21" target="G:HMOX2" />
+    <edge source="M:Cluster4-21" target="G:JAGN1" />
+    <edge source="M:Cluster4-21" target="G:LPAR3" />
+    <edge source="M:Cluster4-21" target="G:MGST3" />
+    <edge source="M:Cluster4-21" target="G:PLP1" />
+    <edge source="M:Cluster4-21" target="G:PRAF2" />
+    <edge source="M:Cluster4-21" target="G:TMX2" />
+    <edge source="M:Cluster2-13" target="G:HMOX2" />
+    <edge source="M:Cluster2-13" target="G:MGST3" />
+    <edge source="M:Cluster2-13" target="G:PLP1" />
+    <edge source="M:Cluster2-13" target="G:TMX2" />
+    <edge source="M:Cluster2-13" target="G:APOD" />
+    <edge source="M:Cluster2-13" target="G:CISD2" />
+    <edge source="M:Cluster2-13" target="G:DOLK" />
+    <edge source="M:Cluster2-13" target="G:KCNA1" />
+    <edge source="M:Cluster2-13" target="G:LAPTM4B" />
+    <edge source="M:Cluster2-13" target="G:MFF" />
+    <edge source="M:Cluster2-13" target="G:NRG1" />
+    <edge source="M:Cluster2-13" target="G:SLC7A1" />
+    <edge source="M:Cluster2-13" target="G:TMEM14B" />
+    <edge source="M:Cluster2-13" target="G:TMEM237" />
+    <edge source="M:Cluster2-13" target="G:TMEM86A" />
+    <edge source="M:Cluster6-27" target="G:TMEM14B" />
+    <edge source="M:Cluster6-27" target="G:CREB3L1" />
+    <edge source="M:Cluster6-27" target="G:EBP" />
+    <edge source="M:Cluster6-27" target="G:PLPP6" />
+    <edge source="M:Cluster3-28" target="G:ORMDL2" />
+    <edge source="M:Cluster3-28" target="G:HMOX2" />
+    <edge source="M:Cluster3-28" target="G:JAGN1" />
+    <edge source="M:Cluster3-28" target="G:MGST3" />
+    <edge source="M:Cluster3-28" target="G:TMX2" />
+    <edge source="M:Cluster3-28" target="G:CISD2" />
+    <edge source="M:Cluster3-28" target="G:DOLK" />
+    <edge source="M:Cluster3-28" target="G:KCNA1" />
+    <edge source="M:Cluster3-28" target="G:TMEM237" />
+    <edge source="M:Cluster3-28" target="G:TMEM86A" />
+    <edge source="M:Cluster3-28" target="G:EBP" />
+    <edge source="M:Cluster2-26" target="G:HMOX2" />
+    <edge source="M:Cluster2-26" target="G:JAGN1" />
+    <edge source="M:Cluster2-26" target="G:MGST3" />
+    <edge source="M:Cluster2-26" target="G:TMX2" />
+    <edge source="M:Cluster2-26" target="G:DOLK" />
+    <edge source="M:Cluster2-26" target="G:KCNA1" />
+    <edge source="M:Cluster2-26" target="G:LAPTM4B" />
+    <edge source="M:Cluster2-26" target="G:SLC7A1" />
+    <edge source="M:Cluster2-26" target="G:TMEM14B" />
+    <edge source="M:Cluster2-26" target="G:TMEM237" />
+    <edge source="M:Cluster2-26" target="G:TMEM86A" />
+    <edge source="M:Cluster4-18" target="G:PTGES" />
+    <edge source="M:Cluster4-18" target="G:EBP" />
+    <edge source="M:Cluster4-18" target="G:KCNJ6" />
+    <edge source="M:Cluster4-18" target="G:RPRM" />
+    <edge source="M:Cluster4-18" target="G:SLC38A1" />
+    <edge source="M:Cluster4-18" target="G:TMPPE" />
+    <edge source="M:Cluster2-23" target="G:PLP1" />
+    <edge source="M:Cluster2-23" target="G:CREB3L1" />
+    <edge source="M:Cluster2-23" target="G:RPRM" />
+    <edge source="M:Cluster2-23" target="G:CYBC1" />
+    <edge source="M:Cluster2-23" target="G:EMP1" />
+    <edge source="M:Cluster2-23" target="G:SCN3B" />
+    <edge source="M:Cluster2-23" target="G:SLC10A6" />
+    <edge source="M:Cluster2-23" target="G:STOM" />
+    <edge source="M:Cluster2-23" target="G:TMEM120B" />
+    <edge source="M:Cluster3-167" target="G:EBP" />
+    <edge source="M:Cluster3-167" target="G:SLC38A1" />
+    <edge source="M:Cluster3-167" target="G:SCN3B" />
+    <edge source="M:Cluster3-167" target="G:SLC10A6" />
+    <edge source="M:Cluster2-55" target="G:EBP" />
+    <edge source="M:Cluster2-55" target="G:RPRM" />
+    <edge source="M:Cluster2-55" target="G:SCN3B" />
+    <edge source="M:Cluster2-55" target="G:GPX8" />
+    <edge source="M:Cluster2-55" target="G:PMP22" />
+    <edge source="M:Cluster2-55" target="G:TMEM179B" />
+    <edge source="M:Cluster2-55" target="G:VAMP3" />
+    <edge source="M:Cluster4-58" target="G:VAMP2" />
+    <edge source="M:Cluster4-58" target="G:SCN3B" />
+    <edge source="M:Cluster4-58" target="G:GPX8" />
+    <edge source="M:Cluster4-58" target="G:VAMP3" />
+    <edge source="M:Cluster4-58" target="G:BET1" />
+    <edge source="M:Cluster3-63" target="G:APOD" />
+    <edge source="M:Cluster3-63" target="G:KCNJ6" />
+    <edge source="M:Cluster3-63" target="G:RPRM" />
+    <edge source="M:Cluster3-63" target="G:SLC38A1" />
+    <edge source="M:Cluster3-63" target="G:TMPPE" />
+    <edge source="M:Cluster3-63" target="G:SCN3B" />
+    <edge source="M:Cluster2-209" target="G:HMOX2" />
+    <edge source="M:Cluster2-209" target="G:JAGN1" />
+    <edge source="M:Cluster2-209" target="G:PLP1" />
+    <edge source="M:Cluster2-209" target="G:NRG1" />
+    <edge source="M:Cluster2-209" target="G:TMEM14B" />
+    <edge source="M:Cluster2-209" target="G:EBP" />
+  </graph>
+</graphml>

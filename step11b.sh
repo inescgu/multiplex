@@ -16,8 +16,8 @@ echo "Starting at: $(date)"
 module load Python/3.10.4-GCCcore-11.3.0
 source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 
-guard 11_hidef_module/ensemble.pkl      # everything downstream depends on this file
-snapshot 11_hidef_module
+guard $HIDEF_DIR/ensemble.pkl      # everything downstream depends on this file
+snapshot $HIDEF_DIR
 
 # CHANGED from the original RB-based sweep, based on the resolution_profile diagnostics:
 #   - RB (--min-resolution 0.01 --max-resolution 10.0) sat almost entirely inside a flat
@@ -34,8 +34,8 @@ snapshot 11_hidef_module
 # --n-restarts is still 1, same as your original conservative choice -- bump this up
 # (at proportional runtime cost) if you want restart-based robustness signal for step 11c.
 python step11b_resolution_sweep.py \
-    --supra-graph 11_hidef_module/supra_graph.pkl \
-    --output 11_hidef_module/ensemble.pkl \
+    --supra-graph $HIDEF_DIR/supra_graph.pkl \
+    --output $HIDEF_DIR/ensemble.pkl \
     --min-resolution 8.34e-04 \
     --max-resolution 0.9 \
     --n-resolutions 40 \

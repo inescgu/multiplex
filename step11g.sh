@@ -18,9 +18,9 @@ source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 
 python step11g_presentation_plots.py \
     --consensus "$RUN_DIR/consensus.pkl" \
-    --wide-scan-csv 11_hidef_module/resolution_profile.csv \
+    --wide-scan-csv $HIDEF_DIR/resolution_profile.csv \
     --partition-type CPM \
     --production-min-resolution 8.34e-04 --production-max-resolution 0.9 \
-    --total-nodes 9940 \
-    --output-dir presentation_figures
+    $( [ "$BUILD" = pseudobulk ] && echo --total-nodes 9940 ) \
+    --output-dir presentation_figures${BUILD_TAG}
 echo "Finished at: $(date)"

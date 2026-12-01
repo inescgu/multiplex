@@ -8,6 +8,7 @@
 #SBATCH --cpus-per-task=1
 cd /lisc/home/user/gerardursin/multiplex/
 set -eo pipefail
+source run_env.sh   # BUILD (default pseudobulk) sets BUILD_* paths and BUILD_TAG
 
 echo "Step 11preb: CPM resolution diagnostic"
 echo "Running on host: $(hostname)"
@@ -17,8 +18,8 @@ source /lisc/data/scratch/menche/ines/hidef_env/bin/activate
 
 
 python step11preb_diagnostic.py \
-        --supra-graph 11_hidef_module/supra_graph.pkl \
-        --output-prefix 11_hidef_module/resolution_profile \
+        --supra-graph $HIDEF_DIR/supra_graph.pkl \
+        --output-prefix $HIDEF_DIR/resolution_profile \
         --min-resolution 8.34e-04 \
         --max-resolution 1.0 \
         --n-resolutions 20 \

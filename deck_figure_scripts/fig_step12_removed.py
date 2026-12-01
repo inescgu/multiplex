@@ -241,7 +241,7 @@ def fig_splits(removed_dir: Path, attack: str, out: Path, size) -> Path:
 
     # label the five largest cuts; hand-placed offsets keep them clear of each other
     t5 = top.sort_values("split_off", ascending=False).head(5).reset_index(drop=True)
-    offs = [(-60, 6, "right"), (-34, 4, "right"), (-52, 4, "right"), (-32, 4, "right"), (-4, 34, "right")]
+    offs = [(-60, 6, "right"), (-34, 4, "right"), (-150, 22, "right"), (-150, -14, "right"), (-40, -62, "right")]
     # label offsets are in points, anchored at the data point
     for (_, r), (dx, dy, ha) in zip(t5.iterrows(), offs):
         ax.annotate(f"{r.gene} \u00b7 {shorten_layer(r.cell_type, 22)}", (r.removal_rank, r.split_off),

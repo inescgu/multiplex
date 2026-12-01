@@ -1,0 +1,73 @@
+======================================================================
+DISEASE MODULE DIAGNOSTICS (heterogeneous multiplex + bipartite)
+======================================================================
+Connectivity mode      : all
+Reference graph        : 04_multixrank_prep/multixrank_hetero_input_pseudobulk_enriched/gene_reference_graph.pkl
+  nodes                : 57,825
+  edges                : 529,670
+Excluded cell types (graph+seeds) : (none)
+Excluded cell types (seeds only, still bridge-eligible) : ['global_ppi']
+  Implicitly dropped seeds: []
+
+--- SEEDS ---
+Seeds provided         : 1022
+Seeds excluded         : 13
+  Excluded list        : ['A-PEP.KIT::LEPR', 'A-PEP.KIT::MC1R', 'A-Propr.EPHA3::KCND2', 'A-Propr.HAPLN4::PRX', 'ATF3::GLRA3', 'C-PEP.ADORA2B::NAV2', 'C-PEP.ADORA2B::TRPV1', 'C-PEP.TAC1_CHRNA3::NPB', 'C-PEP.TAC1_CHRNA3::TRPV1', 'C-Thermo.RXFP1::HDC', 'C-Thermo.TRPM8::CNR1', 'C-Thermo.TRPM8::OPRD1', 'C-Thermo.TRPM8::RELN']
+Seeds after exclusion  : 1009
+Seeds in reference     : 1009
+Seeds missing          : 0
+
+--- SEED-ONLY SUBGRAPH ---
+Connected components   : 646
+Largest seed CC size   : 191
+Seed subgraph edges    : 570
+Isolated seeds         : 571
+  Examples: ['A-LTMR.TAC3::ADAM11', 'A-LTMR.TAC3::ADCY8', 'A-LTMR.TAC3::ADORA2A', 'A-LTMR.TAC3::C5AR1', 'A-LTMR.TAC3::CTSS', 'A-LTMR.TAC3::DISC1', 'A-LTMR.TAC3::DLG2', 'A-LTMR.TAC3::EDNRA', 'A-LTMR.TAC3::EFNB2', 'A-LTMR.TAC3::FRMPD4', 'A-LTMR.TAC3::FYN', 'A-LTMR.TAC3::GRIA2', 'A-LTMR.TAC3::ICA1', 'A-LTMR.TAC3::IKBKE', 'A-LTMR.TAC3::IL1R1', 'A-LTMR.TAC3::KCNQ2', 'A-LTMR.TAC3::MAP2K3', 'A-LTMR.TAC3::MAPK10', 'A-LTMR.TAC3::MAPK8', 'A-LTMR.TAC3::NAV2']
+
+--- MODULE CONSTRUCTION ---
+Top-k requested            : 200
+Max bridging genes allowed : 30000
+Ranking pool size          : 58254
+Genes added                : 2945
+Full module size           : 3954
+Fully connected            : True
+
+--- BRIDGING ELBOW (components vs. genes added) ---
+Trajectory points saved    : 2945
+Trajectory CSV              : 06_disease_module/disease_module_output_pseudobulk_enriched/bridging_trajectory.csv
+Elbow plot                  : 06_disease_module/disease_module_output_pseudobulk_enriched/bridging_elbow.png
+Suggested elbow             : +857 genes bridged -> 152 components remaining (max distance from chord = 297.344)
+  This is a SUGGESTION (max-distance-from-chord method), not enforced. If you want to actually cut here, rerun with --max-bridge 857.
+
+--- FINAL MODULE ---
+Final module size       : 3954
+Final module edges      : 14242
+Used LCC fallback       : False
+Seeds in final module   : 1009 / 1009
+Seeds dropped by LCC    : 0
+
+--- DOMINANT CELL TYPE DISTRIBUTION ---
+  C-LTMR.CDH9                                 209 genes
+  ATF3                                        206 genes
+  global_ppi                                  198 genes
+  Ab-LTMR.LGI2                                197 genes
+  A-Propr.HAPLN4                              191 genes
+  A-LTMR.TAC3                                 188 genes
+  Ab-LTMR.ETV1                                187 genes
+  Ab-LTMR.NSG2                                181 genes
+  C-PEP.TAC1_CACNG5                           180 genes
+  C-NP.MRGPRX1_GFRA2                          177 genes
+  A-PEP.SCGN_ADRA2C                           174 genes
+  A-PEP.KIT                                   171 genes
+  C-NP.MRGPRX1_MRGPRX4                        168 genes
+  C-PEP.TAC1_CHRNA3                           165 genes
+  A-PEP.CHRNA7_SLC18A3                        164 genes
+  A-Propr.PCDH8                               164 genes
+  A-Propr.EPHA3                               161 genes
+  C-Thermo.RXFP1                              157 genes
+  Ab-LTMR.CCKAR                               156 genes
+  C-NP.SST                                    155 genes
+  A-PEP.NTRK3_S100A16                         152 genes
+  C-PEP.ADORA2B                               132 genes
+  C-Thermo.TRPM8                              121 genes
+======================================================================
