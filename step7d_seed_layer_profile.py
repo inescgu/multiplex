@@ -176,15 +176,28 @@ def load_seeds(wdir: Path, seed_csv: str | None) -> list[str]:
     return sorted(genes)
 
 
-def load_module_neighbors(disease_module_csv: str) -> tuple[list[str], dict[str, set]]:
+def load_module_neighbors(disease_module_csv: str, seed_genes: set | None = None) -> tuple[list[str], dict[str, set]]:
     """Non-seed genes the disease-module builder (step 6) recruited to
-    bridge/connect the seeds (is_seed == False). Returns (unique gene list,
-    gene -> set of cell types it was recruited into)."""
+    bridge/connect the seeds. Returns (unique gene list, gene -> set of cell
+    types it was recruited into).
+
+    is_seed is a NODE flag, and step 6 never flags global_ppi::GENE as a seed
+    (--exclude-seed-celltypes global_ppi). So a seed gene's global_ppi copy has
+    is_seed == False, and filtering nodes on is_seed alone let ~230 seed GENES
+    into the neighbor set (fixed 2026-12-02). A gene is a neighbor only if it
+    has no is_seed node in the module AND is not in seed_genes (the --seed-csv
+    list), so it is excluded by gene name, whatever layer its copies sit in."""
     df = pd.read_csv(disease_module_csv)
     if "is_seed" not in df.columns:
         raise SystemExit(f"ERROR: {disease_module_csv} has no 'is_seed' column -- is this really disease_module.csv?")
     df["gene"] = df["gene"].astype(str).str.strip().str.upper()
-    neigh = df[~df["is_seed"].astype(bool)].copy()
+    seed_flag = df["is_seed"].astype(bool)
+    excl = set(df.loc[seed_flag, "gene"]) | {str(g).strip().upper() for g in (seed_genes or ())}
+    leaked = set(df.loc[~seed_flag, "gene"]) & excl
+    neigh = df[~seed_flag & ~df["gene"].isin(excl)].copy()
+    print(f"Excluded {len(leaked)} seed genes whose non-seed-flagged copies "
+          f"(e.g. global_ppi) would otherwise count as neighbors "
+          f"({df.loc[~seed_flag & df['gene'].isin(leaked), 'cell_type'].value_counts().to_dict()})")
     layers_by_gene: dict[str, set] = {}
     for g, ct in zip(neigh["gene"], neigh.get("cell_type", "")):
         if pd.notna(ct) and str(ct).strip() and str(ct).strip().lower() != "unknown":
@@ -912,15 +925,16 @@ def main():
     module_layers_by_gene: dict[str, set] = {}
     ref_seeds: set = set()
     if neighbor_mode:
-        targets, module_layers_by_gene = load_module_neighbors(args.disease_module_csv)
-        print("[mode: NEIGHBOR] target set = non-seed genes recruited by the disease module. "
-              "'neighbors' below means those genes, NOT your original seeds. "
-              "(CSV column names still say 'seed'; read that as 'neighbor'.)")
         try:
             ref_seeds = set(load_seeds(wdir, args.seed_csv))
         except SystemExit as e:
             print(f"WARNING: could not load seeds for the reference analysis ({e}). "
-                  f"'Enriched layer' will fall back to the neighbors' own (circular) enrichment.")
+                  f"'Enriched layer' will fall back to the neighbors' own (circular) enrichment. "
+                  f"Neighbors exclude only genes with an is_seed node in the module.")
+        targets, module_layers_by_gene = load_module_neighbors(args.disease_module_csv, ref_seeds)
+        print("[mode: NEIGHBOR] target set = non-seed genes recruited by the disease module. "
+              "'neighbors' below means those genes, NOT your original seeds. "
+              "(CSV column names still say 'seed'; read that as 'neighbor'.)")
     else:
         targets = load_seeds(wdir, args.seed_csv)
         print("[mode: SEED] target set = your input seed genes.")

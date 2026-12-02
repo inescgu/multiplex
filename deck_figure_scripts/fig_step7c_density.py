@@ -6,13 +6,19 @@ Replaces, for slide purposes:  heatmap_fibertype_density.png
                                (and, with --level subcategory, its subcategory twin)
 
 Reads (from --step7c-dir, i.e. step 7c's --output-dir):
-    edge_density_by_fibertype.csv       group_1, group_2, n_genes_1, n_genes_2,
-                                        n_possible_edges, n_actual_edges, density_percent
-    edge_counts_by_fibertype.csv        raw counts, used for the "n edges" annotation
-    (--level subcategory uses the *_by_subcategory.csv pair instead)
+    edge_counts_by_fibertype.csv        current step 7c (Oct 29 2026 on): group_1, group_2,
+                                        n_scored_lr, n_flat_lr_only, ..., total,
+                                        density_total_per_1e6, density_scored_per_1e6
+      --metric scored (default) = scored-LR edges only (LIANA/NeuronChat for that
+        cell-type pair), the same density step 7c's own heatmap uses. Flat-LR
+        edges scale with layer size, not cell-type-specific signalling.
+      --metric total = every inter-layer edge.
+    edge_density_by_fibertype.csv       OLD step 7c format (density_percent); used only
+                                        if edge_counts_* has no density columns
+    (--level subcategory uses the *_by_subcategory.csv files instead)
 
 Writes (to --out-dir):
-    fig12b_fibertype_density.png
+    fig12b_fibertype_density.png        (--metric total: fig12b_fibertype_density_total.png)
 
 What changed from the original plot, and why
 --------------------------------------------
@@ -30,8 +36,9 @@ What changed from the original plot, and why
    Any zero that is NOT structural (a real group pair with no edges) is still
    coloured, so a genuine absence of connection is still visible.
 
-3. Values are shown in units of 1e-3 percent-of-possible-pairs. The raw numbers
-   are 0.0039 ... 0.0178, which at slide size reads as a column of leading
+3. Values are edges per 10^6 possible gene pairs (as step 7c writes them; the
+   old format is converted from percent). Raw percentages
+   (0.0039 ... 0.0178) read as a column of leading
    zeros. The axis label carries the unit.
 
 4. The colour scale is the deck's blue ramp and is clipped to the range of the
@@ -96,6 +103,9 @@ def main():
                          "placed at on the slide, so the figure's text lands at the point "
                          "size it was asked for (default: the painfig SLOT for this figure).")
     ap.add_argument("--level", choices=["fibertype", "subcategory"], default="fibertype")
+    ap.add_argument("--metric", choices=["scored", "total"], default="scored",
+                    help="scored = scored-LR edges only (default, matches step 7c's heatmap); "
+                         "total = all inter-layer edges")
     ap.add_argument("--drop-unclassified", action="store_true",
                     help="omit the global-PPI bridging group entirely")
     ap.add_argument("--singleton-groups", nargs="*", default=None,
@@ -108,12 +118,23 @@ def main():
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    dens_path = src / f"edge_density_by_{args.level}.csv"
     cnt_path = src / f"edge_counts_by_{args.level}.csv"
-    if not dens_path.exists():
-        raise SystemExit(f"ERROR: {dens_path} not found -- point --step7c-dir at step 7c's --output-dir")
-    dens = pd.read_csv(dens_path)
+    old_path = src / f"edge_density_by_{args.level}.csv"
     cnt = pd.read_csv(cnt_path) if cnt_path.exists() else None
+    dcol = f"density_{args.metric}_per_1e6"
+    ncol = "n_scored_lr" if args.metric == "scored" else "total"
+    if cnt is not None and dcol in cnt.columns:          # current step 7c
+        dens = cnt
+        D_scale, N_col = 1.0, ncol                       # already per 10^6 pairs
+    elif old_path.exists():                              # old step 7c: density_percent
+        if args.metric == "scored":
+            raise SystemExit(f"ERROR: {old_path} is the old format and has no scored-LR density; "
+                             "use --metric total or rerun step 7c")
+        dens = pd.read_csv(old_path)
+        dcol, D_scale, N_col = "density_percent", 1e4, "n_actual_edges"   # % -> per 10^6
+    else:
+        raise SystemExit(f"ERROR: neither {cnt_path} (with {dcol}) nor {old_path} found -- "
+                         "point --step7c-dir at step 7c's --output-dir")
 
     groups = order_groups(set(dens["group_1"]) | set(dens["group_2"]), args.level)
     if args.drop_unclassified:
@@ -123,9 +144,8 @@ def main():
         {"ATF3", "ATF3 (injured)", "A-LTMR", "C-LTMR", "C-SST nociceptor"}
     )
 
-    D = to_matrix(dens, groups, "density_percent") * 1000.0  # -> 1e-3 %
-    N = to_matrix(dens, groups, "n_actual_edges") if "n_actual_edges" in dens else (
-        to_matrix(cnt, groups, "total") if cnt is not None else None)
+    D = to_matrix(dens, groups, dcol) * D_scale            # edges per 10^6 possible pairs
+    N = to_matrix(dens, groups, N_col) if N_col in dens else None
 
     n = len(groups)
     mask = np.zeros((n, n), dtype=bool)
@@ -185,12 +205,13 @@ def main():
     # Colour bar goes INSIDE the empty upper-right triangle rather than beside
     # the axes -- a lower-triangle matrix leaves that space blank anyway, and a
     # bar on the right pushes the whole matrix left and shrinks it on the slide.
-    cax = ax.inset_axes([0.42, 0.80, 0.55, 0.045])
+    cax = ax.inset_axes([0.45, 0.78, 0.50, 0.045])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal")
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=FS["tick"], color=C.GREY_LT, labelcolor=C.MUTED,
                       length=2, pad=1)
-    cb.set_label("Density: realised pairs per 100,000",
+    cb.set_label(("Scored-LR edges" if args.metric == "scored" else "Edges")
+                 + "\nper 10⁶ possible gene pairs",
                  fontsize=FS["tick"], color=C.MUTED, labelpad=3)
     cb.ax.xaxis.set_label_position("top")
     cb.ax.xaxis.set_ticks_position("bottom")
@@ -199,11 +220,13 @@ def main():
              if args.level == "fibertype" else "Inter-cell-type edge density",
              fontsize=FS["panel"], color=C.BLUE, fontweight="bold", ha="left", va="bottom")
 
-    caption(fig, "Top number = density (edges \u00f7 all possible gene\u2013gene pairs between the two groups); "
-                 "bottom = raw edges. n/a = the group has one cell type, so a within-group "
+    what = "scored ligand\u2013receptor edges (LIANA/NeuronChat)" if args.metric == "scored" else "edges"
+    caption(fig, f"Top number = density: {what} per 10\u2076 possible gene\u2013gene pairs between the two groups; "
+                 "bottom = raw edge count. n/a = the group has one cell type, so a within-group "
                  "between-cell-type edge cannot exist. Upper triangle omitted (symmetric).",
             y=-0.14)
-    save(fig, out / f"fig12b_{args.level}_density.png")
+    suffix = "" if args.metric == "scored" else "_total"
+    save(fig, out / f"fig12b_{args.level}_density{suffix}.png")
 
 
 if __name__ == "__main__":

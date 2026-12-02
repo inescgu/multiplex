@@ -236,11 +236,18 @@ def fig_tier_breakdown(summ: pd.DataFrame, out: Path, size=None) -> Path:
     ax1.set_title(f"All {total:,} random-walk neighbours", fontsize=PANEL,
                   color=C.BLUE, fontweight="bold", loc="left", pad=8)
     n_short = sum(v for v, s in zip(vals, is_short) if s)
-    ax1.annotate(f"{n_short} candidates (tiers A, A*, B)",
-                 xy=(n_short / 2, 0.32), xytext=(total * 0.10, 1.5),
-                 fontsize=TICK, color=C.ORANGE, ha="left", va="bottom",
-                 arrowprops=dict(arrowstyle="-", color=C.ORANGE, lw=1.0,
-                                 connectionstyle="angle,angleA=0,angleB=90,rad=3"))
+    # Bracket under the shortlist segments, wherever they sit in the bar
+    # (they are not at the left: `order` puts F first). Span = first..last
+    # shortlist segment edge; label right-aligned under its end.
+    edges = np.cumsum([0] + vals)
+    idx = [i for i, s in enumerate(is_short) if s]
+    if idx:
+        x0, x1 = edges[min(idx)], edges[max(idx) + 1]
+        yb, tick = -0.40, 0.08
+        ax1.plot([x0, x0, x1, x1], [yb + tick, yb, yb, yb + tick], color=C.ORANGE,
+                 lw=1.0, clip_on=False, solid_joinstyle="miter")
+        ax1.text(x1, yb - 0.12, f"{n_short} candidates (tiers A, A*, B)",
+                 fontsize=TICK, color=C.ORANGE, ha="right", va="top", clip_on=False)
 
     # --- zoom panel: the tiers that matter, at a readable scale ---
     zoom = [(t, v) for t, v, s in zip(order, vals, is_short) if s]
