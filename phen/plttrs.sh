@@ -6,6 +6,7 @@
 #SBATCH --mem=4G
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
+set -eo pipefail
 cd /lisc/home/user/gerardursin/multiplex/phen/
 echo "Running on host: $(hostname)"
 echo "Starting at: $(date)"

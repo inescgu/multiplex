@@ -218,12 +218,17 @@ def fig_tier_breakdown(summ: pd.DataFrame, out: Path, size=None) -> Path:
     fig, (ax1, ax2) = plt.subplots(
         2, 1, figsize=size or (5.6, 4.2), gridspec_kw={"height_ratios": [1, 2.4], "hspace": 0.85})
 
+    def tier_color(t):
+        """A and A* (connected + specific) in navy, B (specific only) in orange.
+        The same colour is used for the bar, its segment and its descriptor."""
+        return C.BLUE if t.startswith(("A:", "A*:")) else C.ORANGE
+
     # --- composition bar: honest about how small the shortlist is ---
     left = 0.0
     for t, v, s in zip(order, vals, is_short):
         light = (not s) and (t.startswith("C") is False)      # pale grey segments need dark text
         pale_blue = (not s) and t.startswith("C")
-        col = C.ORANGE if s else (C.BLUE_PALE if pale_blue else C.GREY_LT)
+        col = tier_color(t) if s else (C.BLUE_PALE if pale_blue else C.GREY_LT)
         ax1.barh([0], [v], left=left, height=0.6, color=col, edgecolor="white", linewidth=0.8)
         if v / total > 0.08:
             ax1.text(left + v / 2, 0, f"{TIER_SHORT.get(t, t).split()[0]}  {v:,}",
@@ -234,32 +239,39 @@ def fig_tier_breakdown(summ: pd.DataFrame, out: Path, size=None) -> Path:
     ax1.set_ylim(-0.5, 0.5)
     ax1.axis("off")
     ax1.set_title(f"All {total:,} random-walk neighbours", fontsize=PANEL,
-                  color=C.BLUE, fontweight="bold", loc="left", pad=8)
+                  color=C.BLUE, fontweight="bold", loc="left", pad=26)   # room for the bracket label
     n_short = sum(v for v, s in zip(vals, is_short) if s)
-    # Bracket under the shortlist segments, wherever they sit in the bar
-    # (they are not at the left: `order` puts F first). Span = first..last
-    # shortlist segment edge; label right-aligned under its end.
+    # Bracket ABOVE the shortlist segments, as in the October version, but
+    # spanning the shortlist wherever it sits (it is at the right end: `order`
+    # puts F first). The label sits on the title line, right-aligned, so the
+    # two never overlap.
     edges = np.cumsum([0] + vals)
     idx = [i for i, s in enumerate(is_short) if s]
     if idx:
         x0, x1 = edges[min(idx)], edges[max(idx) + 1]
-        yb, tick = -0.40, 0.08
-        ax1.plot([x0, x0, x1, x1], [yb + tick, yb, yb, yb + tick], color=C.ORANGE,
+        yb, tick = 0.42, 0.08
+        ax1.plot([x0, x0, x1, x1], [yb - tick, yb, yb, yb - tick], color=C.ORANGE,
                  lw=1.0, clip_on=False, solid_joinstyle="miter")
-        ax1.text(x1, yb - 0.12, f"{n_short} candidates (tiers A, A*, B)",
-                 fontsize=TICK, color=C.ORANGE, ha="right", va="top", clip_on=False)
+        ax1.plot([(x0 + x1) / 2] * 2, [yb, yb + 0.22], color=C.ORANGE, lw=1.0, clip_on=False)
+        ax1.text(x1, yb + 0.26, f"{n_short} candidates (tiers A, A*, B)",
+                 fontsize=TICK, color=C.ORANGE, ha="right", va="bottom", clip_on=False)
 
     # --- zoom panel: the tiers that matter, at a readable scale ---
     zoom = [(t, v) for t, v, s in zip(order, vals, is_short) if s]
+    # tier order, top to bottom: A, A*, B (not by size)
+    zoom.sort(key=lambda tv: next((i for i, p in enumerate(SHORTLIST_TIERS) if tv[0].startswith(p)), 99))
     zlab = [TIER_SHORT.get(t, t) for t, _ in zoom]
     zval = [v for _, v in zoom]
     y = np.arange(len(zoom))[::-1]
-    bars = ax2.barh(y, zval, height=0.6, color=C.ORANGE, edgecolor="white", linewidth=0.6)
+    zcol = [tier_color(t) for t, _ in zoom]
+    bars = ax2.barh(y, zval, height=0.6, color=zcol, edgecolor="white", linewidth=0.6)
     for b, v in zip(bars, zval):
         ax2.text(b.get_width() + max(zval) * 0.03, b.get_y() + b.get_height() / 2,
                  f"{v}", va="center", ha="left", fontsize=LAB, color=C.INK)
     ax2.set_yticks(y)
-    ax2.set_yticklabels(zlab, fontsize=TICK + 0.5, color=C.INK)
+    ax2.set_yticklabels(zlab, fontsize=TICK + 0.5)
+    for lab, c in zip(ax2.get_yticklabels(), zcol):     # descriptor in the bar's colour
+        lab.set_color(c)
     ax2.tick_params(axis="x", labelsize=TICK)
     ax2.set_xlim(0, max(zval) * 1.25)
     ax2.tick_params(axis="y", length=0)
@@ -475,6 +487,66 @@ def fig_layer_percentiles(pres: pd.DataFrame, out: Path, have_expr: bool) -> Pat
 # ---------------------------------------------------------------------------
 # fig18 -- seeds vs neighbours, one continuous figure
 # ---------------------------------------------------------------------------
+def fig_degree_matched(neigh: pd.DataFrame, ref: pd.DataFrame | None, out: Path) -> Path:
+    """fig18a: neighbours' degree-matched z per layer (are they better connected
+    inside the layer than their global-PPI degree predicts?), with the real seeds
+    as a reference tick. Same data as step 7d's degree_matched_null.png, in deck
+    style; restored 2026-12-03 (it had been folded into fig18)."""
+    a = neigh[~neigh["is_global"]].set_index("layer")
+    layers = layer_order(a.index)
+    n = len(layers)
+    y = np.arange(n)
+    z = a["matched_z"].reindex(layers).astype(float).values
+    q = a["matched_q"].reindex(layers).astype(float).values
+    sig = np.array([not np.isnan(v) and v < 0.05 for v in q])
+
+    fig, ax = plt.subplots(figsize=(5.6, max(4.6, 0.24 * n + 1.9)))
+    ax.barh(y, np.nan_to_num(z), height=0.62, color=np.where(sig, C.ORANGE, C.BLUE_PALE),
+            edgecolor="none", zorder=2)
+    ax.axvline(0, color=C.GREY, lw=1.0, zorder=3)
+
+    flagged = []
+    if ref is not None:
+        s = ref[~ref["is_global"]].set_index("layer")["matched_z"].reindex(layers).astype(float).values
+        for i, (sv, nv) in enumerate(zip(s, z)):
+            if np.isnan(sv):
+                continue
+            hi = not np.isnan(nv) and sv > nv
+            if hi:
+                flagged.append(layers[i])
+            ax.plot([sv, sv], [i - 0.42, i + 0.42], color=C.RED if hi else C.INK,
+                    lw=2.6, solid_capstyle="butt", zorder=4)
+
+    ax.set_yticks(y)
+    ax.set_yticklabels([shorten_layer(l, 24) for l in layers], fontsize=ROW + 0.5)
+    style_layer_ticks(ax, layers, axis="y")
+    ax.invert_yaxis()
+    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", labelsize=TICK)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("z vs random genes of the same global-PPI degree", fontsize=LAB)
+    ax.set_title("Neighbours are better connected inside the layer\nthan their global popularity predicts",
+                 fontsize=PANEL, color=C.BLUE, fontweight="bold", loc="left", pad=8)
+
+    handles = [Patch(color=C.ORANGE, label="neighbours, BH q < 0.05"),
+               Patch(color=C.BLUE_PALE, label="neighbours, q ≥ 0.05")]
+    if ref is not None:
+        handles.append(Line2D([], [], color=C.INK, lw=2.6, label="real seeds (reference)"))
+        if flagged:
+            handles.append(Line2D([], [], color=C.RED, lw=2.6, label="seeds score higher than neighbours"))
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=2,
+              frameon=False, fontsize=TICK, columnspacing=1.2, handlelength=1.4)
+
+    n_sig = int(sig.sum())
+    extra = ""
+    if flagged:
+        extra = (f" Seeds beat neighbours in {len(flagged)} layer(s): "
+                 + ", ".join(shorten_layer(l, 18) for l in flagged[:4]) + (" …" if len(flagged) > 4 else "") + ".")
+    caption(fig, f"Neighbours are significant in {n_sig} of {n} layers. Above zero = the layer's own wiring, "
+                 "not literature bias, explains the connectivity." + extra, y=-0.08)
+    return save(fig, out / "fig18a_degree_matched.png")
+
+
 def fig_seeds_vs_neighbors(neigh: pd.DataFrame, ref: pd.DataFrame, out: Path,
                            have_expr: bool) -> Path:
     """Degree AUC | avg_log2FC AUC | degree-matched z, seeds and neighbours side by
@@ -574,7 +646,7 @@ def main():
     ap.add_argument("--genes-file", default=None,
                     help="heatmap: whitespace-separated gene symbols to show instead")
     ap.add_argument("--only", nargs="*", default=None,
-                    choices=["tiers", "heatmap", "percentiles", "svn"],
+                    choices=["tiers", "heatmap", "percentiles", "matched", "svn"],
                     help="draw only these figures (svn = the combined slide-18 figure)")
     ap.add_argument("--max-cols", type=int, default=30,
                     help="heatmap: max genes per panel; more genes wrap into stacked panels")
@@ -585,7 +657,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     neigh, ref, pres, summ = load(src)
     have_expr = "fc_pctile" in pres.columns and pres["fc_pctile"].notna().any()
-    want = set(args.only) if args.only else {"tiers", "heatmap", "percentiles", "svn"}
+    want = set(args.only) if args.only else {"tiers", "heatmap", "percentiles", "matched", "svn"}
 
     if "tiers" in want:
         fig_tier_breakdown(summ, out, size=figsize(args.figsize, None))
@@ -595,6 +667,8 @@ def main():
                               max_cols=args.max_cols)
     if "percentiles" in want:
         fig_layer_percentiles(pres, out, have_expr)
+    if "matched" in want:
+        fig_degree_matched(neigh, ref, out)
     if "svn" in want:
         if ref is None:
             print("  [skip] reference_seed_layer_tests.csv missing -- re-run step 7d with --seed-csv")

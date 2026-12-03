@@ -48,13 +48,16 @@ from enrichment_plots_multiplex import (
 # CONFIG -- keep in sync with run_multiplex_enrichment_pipeline.py /
 # run_multiplex_visualizations.py
 # ============================================================================
-OUTPUT_DIR = './output'
-PPI_SOURCE = 'combined26_multiplex'
-CLUSTER_TYPE = 'hidef_from_comparison'
+# Paths come from pipeline_config.py, like every other script in phen/
+# (these were hardcoded to pre-October folder names and silently broke).
+import pipeline_config as cfg
+OUTPUT_DIR = cfg.OUTPUT_DIR
+PPI_SOURCE = cfg.PPI_SOURCE
+CLUSTER_TYPE = cfg.CLUSTER_TYPE
 
-NODES_FILE = '../11_hidef_results_faithful_cpm/heterogeneous_hidef_faithful_cpm.nodes'
-SUPRA_GRAPH_PKL = '../11_hidef_hetero/supra_graph.pkl'
-SEED_GENES_FILE = '../00_inputs/seed_genes.csv'
+NODES_FILE = cfg.NODES_FILE
+SUPRA_GRAPH_PKL = cfg.SUPRA_GRAPH_PKL
+SEED_GENES_FILE = cfg.SEED_GENES_FILE
 
 # Wherever run_multiplex_enrichment_pipeline.py's ResultsCombiner call wrote
 # this -- by default that script calls

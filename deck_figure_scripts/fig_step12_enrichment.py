@@ -48,8 +48,16 @@ def load_tsv(path):
     df = pd.read_csv(path, sep="\t")
     for s in SOURCES:
         df[f"hit_{s}"] = df[f"{s}_enrichments"].notna() & (df[f"{s}_enrichments"].astype(str) != "")
-    df["n_sources"] = df[[f"hit_{s}" for s in SOURCES]].sum(axis=1)
+    # Sources that were not run in this pipeline (e.g. OMIM / Orphanet, commented out in
+    # run_multiplex_enrichment_pipeline.py) have no hits at all; leave them out of
+    # "sources per gene" so the denominator is the number of sources actually tested.
+    global SOURCES_RUN
+    SOURCES_RUN = [s for s in SOURCES if df[f"hit_{s}"].any()]
+    df["n_sources"] = df[[f"hit_{s}" for s in SOURCES_RUN]].sum(axis=1)
     return df
+
+
+SOURCES_RUN = list(SOURCES)
 
 
 # Slots (inches) are the physical size each PNG occupies on the slide; place at 1:1.
@@ -61,7 +69,7 @@ def fig_saturation(df, out, fs=None):
     n = len(df)
     fig, (a, b) = plt.subplots(1, 2, figsize=figsize(fs, SLOT_SATURATION),
                                gridspec_kw={"width_ratios": [1, 1.05], "wspace": 0.55})
-    cnt = sorted(((LABEL[s], int(df[f"hit_{s}"].sum())) for s in SOURCES), key=lambda t: t[1])
+    cnt = sorted(((LABEL[s], int(df[f"hit_{s}"].sum())) for s in SOURCES_RUN), key=lambda t: t[1])
     bars = a.barh(range(len(cnt)), [c for _, c in cnt], color=C.BLUE, height=0.62)
     a.set_yticks(range(len(cnt))); a.set_yticklabels([l for l, _ in cnt])
     a.set_xlim(0, n * 1.3); a.set_xticks([0, n // 2, n]); a.set_xticklabels(["0", f"{n // 2:,}", f"{n:,}"])
@@ -72,11 +80,11 @@ def fig_saturation(df, out, fs=None):
     panel_title(a, "Genes with a hit, by source")
 
     seed = df["is_seed_any_analysis"].astype(bool)
-    ks = np.arange(1, 7); w = 0.38
+    ks = np.arange(1, len(SOURCES_RUN) + 1); w = 0.38
     for off, mask, col, lab in [(-w / 2, seed, C.BLUE, f"seeds (n={int(seed.sum()):,})"),
                                 (w / 2, ~seed, C.ORANGE, f"neighbours (n={int((~seed).sum()):,})")]:
         b.bar(ks + off, [(df.loc[mask, "n_sources"] == k).mean() * 100 for k in ks], width=w, color=col, label=lab)
-    b.set_xticks(ks); b.set_xlabel("sources with a hit (of 6)"); b.set_ylabel("% of genes in group")
+    b.set_xticks(ks); b.set_xlabel(f"sources with a hit (of {len(SOURCES_RUN)})"); b.set_ylabel("% of genes in group")
     b.legend(loc="upper left")
     panel_title(b, "Sources per gene")
     caption(fig, f"Unadjusted cluster-level p < 0.05; {n:,} genes in the combined table. A gene counts once per source "
@@ -111,9 +119,11 @@ def fig_direction(df, out, fs=None):
     return save(fig, out)
 
 
-def fig_celltype(df, out, top=12, fs=None):
+def fig_category_calls(df, out, source="spatial", title="Top spatial call per cluster",
+                       what="top spatial call is this cell type", top=12, fs=None):
+    """Genes per call value for one source (spatial cell types, phenotype categories, ...)."""
     cnt = collections.Counter()
-    for v in df["spatial_enrichments"].dropna():
+    for v in df[f"{source}_enrichments"].dropna():
         for c in set(_list(v)): cnt[c] += 1
     items = cnt.most_common(top)[::-1]
     fig, ax = plt.subplots(figsize=figsize(fs, SLOT_PANEL))
@@ -121,8 +131,56 @@ def fig_celltype(df, out, top=12, fs=None):
     ax.set_yticks(range(len(items))); ax.set_yticklabels([k.replace("_", " ") for k, _ in items])
     mx = max(v for _, v in items); ax.set_xlim(0, mx * 1.18); ax.set_xlabel("genes")
     bar_value_labels(ax, bars, [v for _, v in items])
-    panel_title(ax, "Top spatial call per cluster")
-    caption(fig, "Genes in >= 1 cluster whose top spatial call is this cell type (unadjusted p < 0.05).", y=-0.11)
+    panel_title(ax, title)
+    caption(fig, f"Genes in >= 1 cluster whose {what} (unadjusted p < 0.05).", y=-0.11)
+    return save(fig, out)
+
+
+def fig_celltype(df, out, top=12, fs=None):
+    return fig_category_calls(df, out, "spatial", "Top spatial call per cluster",
+                              "top spatial call is this cell type", top, fs)
+
+
+def fig_phenotype_calls(df, out, top=12, fs=None):
+    return fig_category_calls(df, out, "phenotypes", "Phenotype calls",
+                              "phenotype enrichment includes this category", top, fs)
+
+
+def fig_calls_per_gene(df, out, fs=None):
+    """For every source that ran: of the genes with a hit, how many DIFFERENT calls does
+    each gene inherit from its clusters? Generalises the 'both' bar of fig32a to
+    multi-category sources (phenotype categories, spatial cell types)."""
+    src = [s for s in SOURCES_RUN]
+    rows = []
+    for s in src:
+        n_calls = df[f"{s}_enrichments"].dropna().astype(str).map(lambda v: len(set(_list(v))))
+        n_calls = n_calls[n_calls > 0]
+        rows.append((LABEL[s], len(n_calls), [(n_calls == 1).mean(), (n_calls == 2).mean(), (n_calls >= 3).mean()],
+                     df[f"{s}_enrichments"].dropna().astype(str).str.split(",").explode().nunique()))
+    fig, ax = plt.subplots(figsize=figsize(fs, SLOT_PANEL))
+    cols = [C.BLUE, C.BLUE_MID, "none"]; names = ["1 call", "2 different calls", "3+ different calls"]
+    y = np.arange(len(rows))[::-1]
+    for (lab, n, fr, k), yy in zip(rows, y):
+        left = 0
+        for j, f in enumerate(fr):
+            b = ax.barh(yy, f * 100, left=left, height=0.62, color=cols[j],
+                        edgecolor=C.GREY if j == 2 else "none", linewidth=0.8)
+            if j == 2: b[0].set_hatch("////")
+            if f >= 0.08:
+                ax.text(left + f * 50, yy, f"{f:.0%}", ha="center", va="center", fontsize=FS["annot"],
+                        color="white" if j < 2 else C.INK)
+            left += f * 100
+    ax.set_yticks(y)
+    ax.set_yticklabels([f"{lab}\n({n:,} genes, {k} possible calls)" for lab, n, _, k in rows])
+    ax.set_xlim(0, 100); ax.set_xlabel("% of genes with a hit in this source")
+    handles = [plt.Rectangle((0, 0), 1, 1, facecolor=c, edgecolor=C.GREY if c == "none" else "none",
+                             hatch="////" if c == "none" else None) for c in cols]
+    ax.legend(handles, names, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False,
+              fontsize=FS["annot"])
+    ax.set_title("Different calls one gene inherits", fontsize=FS["panel"], fontweight="bold",
+                 color=C.BLUE, loc="left", pad=24)   # extra room for the legend row
+    caption(fig, "A gene sits in many nested clusters; each contributes its own call. "
+                 "For sex and pain state, 2 calls = both directions.", y=-0.13)
     return save(fig, out)
 
 
@@ -287,7 +345,9 @@ def run_gene(args):
     fig_saturation(df, os.path.join(args.out, "fig31a_source_saturation.png"), fs)
     fig_direction(df, os.path.join(args.out, "fig32a_direction.png"), fs)
     fig_celltype(df, os.path.join(args.out, "fig32b_celltype.png"), fs)
-    print("saved fig31a, fig32a, fig32b ->", args.out)
+    fig_phenotype_calls(df, os.path.join(args.out, "fig32c_phenotype_calls.png"), fs=fs)
+    fig_calls_per_gene(df, os.path.join(args.out, "fig32d_calls_per_gene.png"), fs)
+    print("saved fig31a, fig32a, fig32b, fig32c, fig32d ->", args.out)
 
 
 if __name__ == "__main__":
