@@ -116,15 +116,15 @@ def fig_collapse(args):
     labels = ["Random genes"] + m["attack"].tolist()
     vals = [rand] + m["module_pct"].tolist()
 
-    fig, ax = plt.subplots(figsize=figsize(args.figsize, (5.2, 3.2)))
+    fig, ax = plt.subplots(figsize=figsize(args.figsize, (4.4, 3.2)))
     bars = ax.barh(range(len(vals)), vals, height=0.62,
                    color=[C.BLUE_PALE] + [C.BLUE] * (len(vals) - 1))
     for b, v in zip(bars, vals):
         ax.text(v + 1, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center",
-                fontsize=FS["annot"], fontweight="bold", color=C.BLUE)
+                fontsize=FS["annot"] - 1, fontweight="bold", color=C.BLUE)
     ax.set_xlim(0, max(vals) * 1.12)
     _style_hbar(ax, labels)
-    panel_title(ax, "Genes removed before the module collapses (% of module)")
+    panel_title(ax, "Genes removed before the module\ncollapses (% of module)")
     out = Path(args.out_dir) / "fig38a_collapse_by_attack.png"
     pd.DataFrame({"attack": labels, "pct_removed_at_collapse": vals}).to_csv(
         out.with_name("fig38a_values.csv"), index=False)
@@ -151,7 +151,7 @@ def fig_control(args):
                 fontweight="bold", color=C.INK)
     ax.set_xlim(0, (m["control_pct"] + m["control_sd_pct"]).max() * 1.1)
     _style_hbar(ax, m["attack"].tolist())
-    panel_title(ax, "Genes removed before the module collapses (% of module)")
+    panel_title(ax, "Genes removed before the module\ncollapses (% of module)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2)
     out = Path(args.out_dir) / "fig38b_module_vs_control.png"
     m.to_csv(out.with_name("fig38b_values.csv"), index=False)

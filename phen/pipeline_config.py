@@ -25,6 +25,11 @@ ROOT = HERE.parent   # multiplex/
 # ---------------------------------------------------------------------
 # Heterogeneous (multiplex) pipeline
 # ---------------------------------------------------------------------
+# PPI_SOURCE is only a LABEL: the folder name under output/ and plots/ and plot titles.
+# No analyzer loads a network from it. The network actually used comes from the paths
+# below (NODES_FILE, SUPRA_GRAPH_PKL), which trace back to 00_inputs/ppi_network.pkl
+# -> ppi_network_20261028.pkl. The "combined26" name predates the Oct 28 PPI update;
+# it was kept so existing outputs (and the Orphanet Enrichr cache) stay where they are.
 PPI_SOURCE = "combined26_multiplex"
 CLUSTER_TYPE = "hidef_from_comparison"
 

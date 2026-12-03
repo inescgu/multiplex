@@ -40,6 +40,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from provenance import write_manifest
 from results_combiner_multiplex import ResultsCombiner
 
+# --combine-only: skip STEP 2 (re-running the four analyzers) and just re-facet
+# and re-combine whatever analyzer outputs exist -- e.g. after rerunning the
+# OMIM / Orphanet notebooks, which are not run from this script.
+COMBINE_ONLY = "--combine-only" in sys.argv
+
 PPI_SOURCE = cfg.PPI_SOURCE
 CLUSTER_TYPE = cfg.CLUSTER_TYPE
 OUTPUT_DIR = cfg.OUTPUT_DIR
@@ -91,6 +96,9 @@ print("=" * 80)
 
 
 def _run(analyzer):
+    if COMBINE_ONLY:
+        print(f"  --combine-only: skipping {type(analyzer).__name__} (keeping its existing output)\n")
+        return True
     patch_analyzer_for_multiplex(
         analyzer,
         nodes_file=NODES_FILE,
@@ -131,15 +139,11 @@ spatial = SpatialTranscriptomicsAnalyzer(
 )
 _run(spatial)
 
-# omim = OMIMPhenotypicSeriesAnalyzer(
-#     ppi_source=PPI_SOURCE, input_dir=OUTPUT_DIR, output_dir=OUTPUT_DIR,
-#     omim_ps_file=OMIM_PS_FILE, persistence_threshold=PERSISTENCE_THRESHOLD,
-# )
-# _run(omim)
-
-# NOTE: orphanet isn't in the documents shared in this conversation, but if
-# you have an OrphanetEnrichrAnalyzer with the same load_hidef_clusters_from_
-# comparison() + run_analysis() shape, patch and run it exactly the same way.
+# OMIM phenotypic series and Orphanet are NOT run here: they live in
+# analyze_omim_PS_enrichr.ipynb and analyze_orphanet_enrichr.ipynb (Orphanet needs
+# internet for Enrichr, so run it from JupyterHub / the login node, not a compute
+# node). Run those notebooks first, then this script (or `--combine-only`) picks up
+# their output folders in STEP 3/4.
 
 
 # ============================================================================
@@ -152,7 +156,7 @@ print("=" * 80)
 
 facet_all_analysis_outputs(
     output_dir=OUTPUT_DIR, ppi_source=PPI_SOURCE, facets_df=facets_df, extra=extra,
-    analysis_types=['proteomics', 'neuropathic_pain', 'phenotypes', 'spatial', 'omim', 'orphanet'],  # add 'omim', 'orphanet' once run
+    analysis_types=['proteomics', 'neuropathic_pain', 'phenotypes', 'spatial', 'omim', 'orphanet'],
     cluster_type=CLUSTER_TYPE,
 )
 

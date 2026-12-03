@@ -20,6 +20,12 @@ import os
 import glob
 from collections import defaultdict
 
+# Every analyzer writes a BH-adjusted cluster p (cluster_adjusted_p_value, method set
+# in pipeline_config.MULTIPLE_TESTING_METHOD). Significance in the *_significant_only
+# and *_compact tables is decided on that adjusted p for every source, not the raw p.
+ADJ_SOURCES = {'proteomics', 'neuropathic_pain', 'orphanet', 'omim', 'phenotypes', 'spatial'}
+
+
 class ResultsCombiner:
     def __init__(self, output_dir, ppi_source, cluster_type='hidef_from_comparison'):
         self.output_dir = output_dir
@@ -94,6 +100,12 @@ class ResultsCombiner:
             print(f"Error loading {gene_level_file}: {e}")
             return None
 
+    def _append_adj(self, gene, analysis_type, row):
+        q = row.get('cluster_adjusted_p_value', np.nan)
+        d = self.gene_data[gene][analysis_type]
+        d['adj_p_values'] = d.get('adj_p_values', [])
+        d['adj_p_values'].append(q if pd.notna(q) else np.nan)
+
     def extract_proteomics_data(self, df):
         for _, row in df.iterrows():
             gene = str(row['gene'])
@@ -104,11 +116,12 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['proteomics']['enrichments'] = self.gene_data[gene]['proteomics'].get('enrichments', [])
-                self.gene_data[gene]['proteomics']['enrichments'].append(enrichment)
+                self.gene_data[gene]['proteomics']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val_cluster = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['proteomics']['p_values'] = self.gene_data[gene]['proteomics'].get('p_values', [])
             self.gene_data[gene]['proteomics']['p_values'].append(p_val_cluster if pd.notna(p_val_cluster) else np.nan)
+            self._append_adj(gene, 'proteomics', row)
 
             fold_enr_cluster = row.get('cluster_fold_enrichment', np.nan)
             self.gene_data[gene]['proteomics']['fold_enrichments'] = self.gene_data[gene]['proteomics'].get('fold_enrichments', [])
@@ -128,11 +141,12 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['neuropathic_pain']['enrichments'] = self.gene_data[gene]['neuropathic_pain'].get('enrichments', [])
-                self.gene_data[gene]['neuropathic_pain']['enrichments'].append(enrichment)
+                self.gene_data[gene]['neuropathic_pain']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val_cluster = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['neuropathic_pain']['p_values'] = self.gene_data[gene]['neuropathic_pain'].get('p_values', [])
             self.gene_data[gene]['neuropathic_pain']['p_values'].append(p_val_cluster if pd.notna(p_val_cluster) else np.nan)
+            self._append_adj(gene, 'neuropathic_pain', row)
 
             fold_enr_cluster = row.get('cluster_fold_enrichment', np.nan)
             self.gene_data[gene]['neuropathic_pain']['fold_enrichments'] = self.gene_data[gene]['neuropathic_pain'].get('fold_enrichments', [])
@@ -152,11 +166,12 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['orphanet']['enrichments'] = self.gene_data[gene]['orphanet'].get('enrichments', [])
-                self.gene_data[gene]['orphanet']['enrichments'].append(enrichment)
+                self.gene_data[gene]['orphanet']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val_cluster = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['orphanet']['p_values'] = self.gene_data[gene]['orphanet'].get('p_values', [])
             self.gene_data[gene]['orphanet']['p_values'].append(p_val_cluster if pd.notna(p_val_cluster) else np.nan)
+            self._append_adj(gene, 'orphanet', row)
 
             fold_enr_cluster = row.get('cluster_combined_score', np.nan)
             self.gene_data[gene]['orphanet']['fold_enrichments'] = self.gene_data[gene]['orphanet'].get('fold_enrichments', [])
@@ -176,11 +191,12 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['omim']['enrichments'] = self.gene_data[gene]['omim'].get('enrichments', [])
-                self.gene_data[gene]['omim']['enrichments'].append(enrichment)
+                self.gene_data[gene]['omim']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val_cluster = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['omim']['p_values'] = self.gene_data[gene]['omim'].get('p_values', [])
             self.gene_data[gene]['omim']['p_values'].append(p_val_cluster if pd.notna(p_val_cluster) else np.nan)
+            self._append_adj(gene, 'omim', row)
 
             fold_enr_cluster = row.get('cluster_combined_score', np.nan)
             self.gene_data[gene]['omim']['fold_enrichments'] = self.gene_data[gene]['omim'].get('fold_enrichments', [])
@@ -200,11 +216,12 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['phenotypes']['enrichments'] = self.gene_data[gene]['phenotypes'].get('enrichments', [])
-                self.gene_data[gene]['phenotypes']['enrichments'].append(enrichment)
+                self.gene_data[gene]['phenotypes']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val_cluster = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['phenotypes']['p_values'] = self.gene_data[gene]['phenotypes'].get('p_values', [])
             self.gene_data[gene]['phenotypes']['p_values'].append(p_val_cluster if pd.notna(p_val_cluster) else np.nan)
+            self._append_adj(gene, 'phenotypes', row)
 
             fold_enr_cluster = row.get('cluster_fold_enrichment', np.nan)
             self.gene_data[gene]['phenotypes']['fold_enrichments'] = self.gene_data[gene]['phenotypes'].get('fold_enrichments', [])
@@ -224,14 +241,13 @@ class ResultsCombiner:
 
             if enrichment:
                 self.gene_data[gene]['spatial']['enrichments'] = self.gene_data[gene]['spatial'].get('enrichments', [])
-                self.gene_data[gene]['spatial']['enrichments'].append(enrichment)
+                self.gene_data[gene]['spatial']['enrichments'].append(enrichment.replace(',', ' -'))  # lists are comma-joined
 
             p_val = row.get('cluster_p_value', np.nan)
             self.gene_data[gene]['spatial']['p_values'] = self.gene_data[gene]['spatial'].get('p_values', [])
             self.gene_data[gene]['spatial']['p_values'].append(p_val if pd.notna(p_val) else np.nan)
+            self._append_adj(gene, 'spatial', row)
 
-            self.gene_data[gene]['spatial']['adj_p_values'] = self.gene_data[gene]['spatial'].get('adj_p_values', [])
-            self.gene_data[gene]['spatial']['adj_p_values'].append(p_val if pd.notna(p_val) else np.nan)
 
             fold_enr = row.get('cluster_odds_ratio', np.nan)
             self.gene_data[gene]['spatial']['fold_enrichments'] = self.gene_data[gene]['spatial'].get('fold_enrichments', [])
@@ -284,7 +300,7 @@ class ResultsCombiner:
                     p_values_str = ','.join([f"{p:.2e}" if pd.notna(p) and not np.isnan(p) else 'NA' for p in p_values])
                     row[f'{analysis_type}_p_values'] = p_values_str if p_values else ''
 
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         adj_p_values = data.get('adj_p_values', [])
                         adj_p_values_str = ','.join([f"{p:.2e}" if pd.notna(p) and not np.isnan(p) else 'NA' for p in adj_p_values])
                         row[f'{analysis_type}_adj_p_values'] = adj_p_values_str if adj_p_values else ''
@@ -296,7 +312,7 @@ class ResultsCombiner:
                     valid_p_values = [p for p in p_values if pd.notna(p) and not np.isnan(p)]
                     row[f'{analysis_type}_min_p_value'] = min(valid_p_values) if valid_p_values else np.nan
 
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         valid_adj_p_values = [p for p in adj_p_values if pd.notna(p) and not np.isnan(p)]
                         row[f'{analysis_type}_min_adj_p_value'] = min(valid_adj_p_values) if valid_adj_p_values else np.nan
 
@@ -309,11 +325,11 @@ class ResultsCombiner:
                 else:
                     row[f'{analysis_type}_enrichments'] = ''
                     row[f'{analysis_type}_p_values'] = ''
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         row[f'{analysis_type}_adj_p_values'] = ''
                     row[f'{analysis_type}_fold_enrichments'] = ''
                     row[f'{analysis_type}_min_p_value'] = np.nan
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         row[f'{analysis_type}_min_adj_p_value'] = np.nan
                     row[f'{analysis_type}_is_seed'] = False
                     row[f'{analysis_type}_num_clusters'] = 0
@@ -329,7 +345,7 @@ class ResultsCombiner:
                 if pd.notna(min_p) and not np.isnan(min_p):
                     all_min_p_values.append(min_p)
 
-                if analysis_type == 'spatial':
+                if analysis_type in ADJ_SOURCES:
                     min_adj_p = row.get(f'{analysis_type}_min_adj_p_value', np.nan)
                     if pd.notna(min_adj_p) and not np.isnan(min_adj_p):
                         all_min_adj_p_values.append(min_adj_p)
@@ -367,7 +383,7 @@ class ResultsCombiner:
             for analysis_type in ['proteomics', 'neuropathic_pain', 'orphanet', 'omim', 'phenotypes', 'spatial']:
                 enrichments_str = row.get(f'{analysis_type}_enrichments', '')
 
-                if analysis_type == 'spatial':
+                if analysis_type in ADJ_SOURCES:
                     p_values_str = row.get(f'{analysis_type}_adj_p_values', '')
                 else:
                     p_values_str = row.get(f'{analysis_type}_p_values', '')
@@ -398,7 +414,7 @@ class ResultsCombiner:
 
                     filtered_row[f'{analysis_type}_enrichments'] = ','.join(sig_enrichments) if sig_enrichments else ''
 
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         filtered_row[f'{analysis_type}_adj_p_values'] = ','.join(sig_p_values) if sig_p_values else ''
                         filtered_row[f'{analysis_type}_p_values'] = row.get(f'{analysis_type}_p_values', '')
                     else:
@@ -407,12 +423,12 @@ class ResultsCombiner:
                     filtered_row[f'{analysis_type}_fold_enrichments'] = ','.join(sig_fold_enrichments) if sig_fold_enrichments else ''
 
                     if sig_p_values:
-                        if analysis_type == 'spatial':
+                        if analysis_type in ADJ_SOURCES:
                             filtered_row[f'{analysis_type}_min_adj_p_value'] = min([float(p) for p in sig_p_values])
                         filtered_row[f'{analysis_type}_min_p_value'] = min([float(p) for p in sig_p_values])
                     else:
                         filtered_row[f'{analysis_type}_min_p_value'] = np.nan
-                        if analysis_type == 'spatial':
+                        if analysis_type in ADJ_SOURCES:
                             filtered_row[f'{analysis_type}_min_adj_p_value'] = np.nan
 
                     filtered_row[f'{analysis_type}_is_seed'] = row.get(f'{analysis_type}_is_seed', False)
@@ -421,11 +437,11 @@ class ResultsCombiner:
                 else:
                     filtered_row[f'{analysis_type}_enrichments'] = ''
                     filtered_row[f'{analysis_type}_p_values'] = ''
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         filtered_row[f'{analysis_type}_adj_p_values'] = ''
                     filtered_row[f'{analysis_type}_fold_enrichments'] = ''
                     filtered_row[f'{analysis_type}_min_p_value'] = np.nan
-                    if analysis_type == 'spatial':
+                    if analysis_type in ADJ_SOURCES:
                         filtered_row[f'{analysis_type}_min_adj_p_value'] = np.nan
                     filtered_row[f'{analysis_type}_is_seed'] = row.get(f'{analysis_type}_is_seed', False)
                     filtered_row[f'{analysis_type}_num_clusters'] = row.get(f'{analysis_type}_num_clusters', 0)
@@ -467,7 +483,7 @@ class ResultsCombiner:
             for analysis_type in ['proteomics', 'neuropathic_pain', 'orphanet', 'omim', 'phenotypes', 'spatial']:
                 enrichments_str = row.get(f'{analysis_type}_enrichments', '')
 
-                if analysis_type == 'spatial':
+                if analysis_type in ADJ_SOURCES:
                     p_values_str = row.get(f'{analysis_type}_adj_p_values', '')
                 else:
                     p_values_str = row.get(f'{analysis_type}_p_values', '')
@@ -530,7 +546,7 @@ class ResultsCombiner:
             sig_output_file = f"{base_name}_significant_only.{ext}"
 
             sig_df.to_csv(sig_output_file, sep='\t', index=False)
-            print(f"\nSaved significant enrichments (p < {p_value_threshold}) to: {sig_output_file}")
+            print(f"\nSaved significant enrichments (BH-adjusted cluster p < {p_value_threshold}) to: {sig_output_file}")
             print(f"Significant genes: {len(sig_df)}")
         else:
             print(f"\nNo significant enrichments found at threshold p < {p_value_threshold}")

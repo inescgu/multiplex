@@ -1,0 +1,94 @@
+{
+  "script": "run_multiplex_enrichment_pipeline.py",
+  "full_command": "run_multiplex_enrichment_pipeline.py --combine-only",
+  "args": {
+    "persistence_threshold": 8,
+    "nodes_file": "/lisc/home/user/gerardursin/multiplex/11_hidef_module/results_cpm/heterogeneous_hidef_faithful_cpm.nodes"
+  },
+  "inputs": {
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/results_cpm/heterogeneous_hidef_faithful_cpm.nodes": {
+      "size": 897745,
+      "mtime": "2026-11-02T10:30:12.855854+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/supra_graph.pkl": {
+      "size": 967235,
+      "mtime": "2026-11-10T13:38:47.707270+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/00_inputs/seed_genes.csv": {
+      "size": 6261,
+      "mtime": "2025-09-20T10:14:29.134378+00:00"
+    }
+  },
+  "timestamp_utc": "2026-12-03T15:19:49.722553+00:00",
+  "hostname": "node-b15.lisc",
+  "slurm_job_id": "8349928",
+  "git": {
+    "git_available": true,
+    "commit": "bd910205e76bb3666708909517798c272f55ae74",
+    "dirty": true,
+    "dirty_files": [
+      "M deck_figure_scripts/deck_figures_attacks/fig31a_source_saturation.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig35a_removed_profile.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig37a_removed_enrichment.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig38a_collapse_by_attack.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig38b_module_vs_control.png",
+      " M deck_figure_scripts/deck_figures_pb/fig31a_source_saturation.png",
+      " M deck_figure_scripts/deck_figures_pb/fig32d_calls_per_gene.png",
+      " M deck_figure_scripts/deck_figures_pb/fig35a_removed_profile.png",
+      " M deck_figure_scripts/deck_figures_pb/fig36a_split_timing.png",
+      " M deck_figure_scripts/deck_figures_pb/fig37a_removed_enrichment.png",
+      " M deck_figure_scripts/fig_attack_charts.py",
+      " M deck_figure_scripts/fig_step12_enrichment.py",
+      " M deck_figure_scripts/fig_step12_removed.py",
+      " M phen/analyze_omim_PS_enrichr.ipynb",
+      " M phen/analyze_orphanet_enrichr.ipynb",
+      " M phen/cluster-heatmap.ipynb",
+      " M phen/pipeline_config.py",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier1_part2of2.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier2_part1of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier2_part2of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier2_part3of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier3_part1of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier3_part2of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier3_part3of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_adjusted_p_value_tier3_part4of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier1_part2of2.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier2_part1of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier2_part2of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier2_part3of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier3_part1of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier3_part2of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier3_part3of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_effect_size_tier3_part4of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier1_part2of2.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier2_part1of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier2_part2of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier2_part3of3.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier3_part1of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier3_part2of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier3_part3of4.png",
+      " M phen/plots/combined26_multiplex/enrichment_heatmaps/enrichment_heatmap_hidef_from_comparison_percentage_tier3_part4of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part1of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part2of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part3of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part1of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part2of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part3of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part4of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part1of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part2of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part3of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part4of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part5of5.png",
+      " M phen/plots/combined26_multiplex/tier_source_variation/tier_source_prevalence_heatmap.png",
+      " M phen/plots/combined26_multiplex/tier_source_variation/tier_specificity_stacked_bar.png",
+      " M phen/results_combiner_multiplex.py",
+      " M phen/run_multiplex_enrichment_pipeline.py",
+      " M step12d_tail.py"
+    ],
+    "branch": "main"
+  },
+  "extra": {
+    "n_clusters": 1822
+  }
+}

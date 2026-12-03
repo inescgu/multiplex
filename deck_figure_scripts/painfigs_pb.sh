@@ -28,6 +28,9 @@ python fig_step12_removed.py all --removed-dir $BASE/12_hub_removal/hub_removal/
     --attack degree_static --out-dir $OUT
 # fig31a / fig32a / fig32b: phen/ gene-level enrichment of the multiplex module
 python fig_step12_enrichment.py gene --tsv $BASE/phen/combined_gene_results_multiplex_significant_only.tsv --out $OUT
+# fig33a: cluster x source lollipop grid for persistence Tier 1 (>= 90th percentile), from phen/tb.sh output
+python fig_step12_enrichment.py grid --table $BASE/phen/output/combined26_multiplex/cluster_enrichment_long.csv \
+    --tier 1 --out $OUT
 set +x
 rm -rf "$FINAL" && mv "$OUT" "$FINAL"
 echo "done -> $FINAL ($(ls $FINAL | wc -l) files)"

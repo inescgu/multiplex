@@ -1,0 +1,48 @@
+{
+  "script": "/lisc/data/scratch/menche/ines/hidef_env/lib/python3.10/site-packages/ipykernel_launcher.py",
+  "full_command": "/lisc/data/scratch/menche/ines/hidef_env/lib/python3.10/site-packages/ipykernel_launcher.py -f /lisc/home/user/gerardursin/.local/share/jupyter/runtime/kernel-837255f6-f486-488f-acc3-df78c9bef81f.json",
+  "args": {
+    "persistence_threshold": 8,
+    "ppi_source": "combined26_multiplex"
+  },
+  "inputs": {
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/results_cpm/heterogeneous_hidef_faithful_cpm.nodes": {
+      "size": 897745,
+      "mtime": "2026-11-02T10:30:12.855854+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/supra_graph.pkl": {
+      "size": 967235,
+      "mtime": "2026-11-10T13:38:47.707270+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/00_inputs/seed_genes.csv": {
+      "size": 6261,
+      "mtime": "2025-09-20T10:14:29.134378+00:00"
+    }
+  },
+  "timestamp_utc": "2026-12-03T14:11:59.263837+00:00",
+  "hostname": "jupyterhub.lisc",
+  "slurm_job_id": null,
+  "git": {
+    "git_available": true,
+    "commit": "bd910205e76bb3666708909517798c272f55ae74",
+    "dirty": true,
+    "dirty_files": [
+      "M deck_figure_scripts/deck_figures_attacks/fig31a_source_saturation.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig35a_removed_profile.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig37a_removed_enrichment.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig38a_collapse_by_attack.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig38b_module_vs_control.png",
+      " M deck_figure_scripts/deck_figures_pb/fig35a_removed_profile.png",
+      " M deck_figure_scripts/deck_figures_pb/fig36a_split_timing.png",
+      " M deck_figure_scripts/deck_figures_pb/fig37a_removed_enrichment.png",
+      " M deck_figure_scripts/fig_attack_charts.py",
+      " M deck_figure_scripts/fig_step12_removed.py",
+      " M phen/analyze_omim_PS_enrichr.ipynb",
+      " M phen/analyze_orphanet_enrichr.ipynb"
+    ],
+    "branch": "main"
+  },
+  "extra": {
+    "n_clusters_loaded": 1822
+  }
+}

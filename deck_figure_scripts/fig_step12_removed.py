@@ -142,8 +142,8 @@ def fig_profile(removed_dir: Path, attack: str, out: Path, size) -> Path:
 
     W, H = size
     fig = plt.figure(figsize=(W, H))
-    gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 1.0], left=0.150, right=0.995,
-                          top=1 - 0.42 / H, bottom=0.98 / H, wspace=1.0)
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.80, 1.0], left=0.150, right=0.995,
+                          top=1 - 0.42 / H, bottom=0.98 / H, wspace=1.45)
 
     # ---- panel a: removed vs kept shares
     ax = fig.add_subplot(gs[0, 0])
@@ -158,7 +158,7 @@ def fig_profile(removed_dir: Path, attack: str, out: Path, size) -> Path:
                 fontsize=FS["annot"], color=C.MUTED)
     ax.set_yticks(y)
     ax.set_yticklabels([b[0] for b in bars], fontsize=FS["label"], color=C.INK)
-    ax.set_xlim(0, max(b[1] for b in bars) * 100 * 1.38)
+    ax.set_xlim(0, max(b[1] for b in bars) * 100 * 1.55)
     ax.set_ylim(-0.6, len(bars) - 0.4)
     ax.set_xlabel("% of nodes in each group", fontsize=FS["tick"])
     ax.tick_params(axis="y", length=0)
@@ -166,7 +166,8 @@ def fig_profile(removed_dir: Path, attack: str, out: Path, size) -> Path:
     panel_title(ax, "Who is removed")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=C.BLUE_MID, label="removed"), Patch(color=C.GREY_LT, label="kept")],
-              loc="lower right", fontsize=FS["tick"], labelcolor=C.MUTED, handlelength=0.9)
+              loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2, fontsize=FS["tick"], labelcolor=C.MUTED,
+              handlelength=0.9)
 
     # ---- panel b: fold enrichment per layer
     ax2 = fig.add_subplot(gs[0, 1])
@@ -177,14 +178,14 @@ def fig_profile(removed_dir: Path, attack: str, out: Path, size) -> Path:
         ax2.plot([1.0, r.effect], [yi, yi], color=c, lw=1.8, solid_capstyle="round", zorder=3)
         ax2.scatter([r.effect], [yi], s=20, color=c, edgecolor="white", linewidth=0.6, zorder=4)
         if c == C.ORANGE:
-            ax2.text(r.effect + 0.03, yi, f"{r.effect:.2f}\u00d7", va="center", ha="left",
+            ax2.text(r.effect + 0.04, yi, f"{r.effect:.2f}\u00d7", va="center", ha="left",
                      fontsize=FS["annot"], color=C.INK, fontweight="bold")
     ax2.set_yticks(yy)
     ax2.set_yticklabels([shorten_layer(n, 20) for n in lay.feature], fontsize=FS["tick"])
     for tl, n in zip(ax2.get_yticklabels(), lay.feature):
         tl.set_color(fiber_color(fiber_of(n)))
     ax2.set_ylim(-0.8, len(lay) - 0.2)
-    ax2.set_xlim(0.45, 1.55)
+    ax2.set_xlim(0.45, max(1.55, lay.effect.max() + 0.12))
     ax2.set_xlabel("fold enrichment", fontsize=FS["tick"])
     ax2.tick_params(axis="y", length=0)
     ax2.spines["left"].set_visible(False)
@@ -371,7 +372,7 @@ def fig_enrichment(removed_dir: Path, attack: str, out: Path, size, top_n: int, 
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=c, label=l) for l, c in lib_col.items()], loc="lower left", ncol=5,
                fontsize=FS["tick"], labelcolor=C.MUTED, handlelength=0.9, columnspacing=1.1,
-               bbox_to_anchor=(0.0, 0.50 / H))
+               bbox_to_anchor=(0.0, 0.34 / H))
     cap(fig, f"Enrichr against the module as background (not the genome). Top {top_n} terms by BH q "
                  f"(q < 0.05, OR \u2265 3, {min_overlap}\u2013{max_overlap} genes, \u2264 3 per library, "
                  "overlapping terms merged). OR = odds ratio; \u221e = every module gene in that term was removed.",

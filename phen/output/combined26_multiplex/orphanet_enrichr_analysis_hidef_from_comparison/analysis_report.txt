@@ -1,0 +1,80 @@
+Orphanet Enrichr Analysis Report
+=================================
+
+PPI Source: combined26_multiplex
+Cluster Type: hidef_from_comparison
+Annotation: hidef_from_comparison
+Enrichr Library: Orphanet_Augmented_2021
+Multiple testing: Benjamini-Hochberg FDR, alpha=0.05 (pooled over all clusters x library terms)
+Total clusters: 1822
+
+Analysis Results:
+Total disease enrichments: 1821
+Significant enrichments (adj p < 0.05): 1173
+
+Diseases per cluster:
+  Mean: 1.0
+  Median: 1.0
+  Range: 1-1
+
+Top 20 Enrichments:
+
+  HiDeF_Cluster_Cluster2-441: Rubinstein-Taybi syndrome due to 16p13.3 microdeletion ORPHA:353281
+    Combined Score=1688508.69, p=6.12e-10, adj_p=5.11e-07
+
+  HiDeF_Cluster_Cluster4-262: Medium chain acyl-CoA dehydrogenase deficiency ORPHA:42
+    Combined Score=1688508.69, p=6.12e-10, adj_p=5.11e-07
+
+  HiDeF_Cluster_Cluster2-550: 12p12.1 microdeletion syndrome ORPHA:313884
+    Combined Score=1688508.69, p=6.12e-10, adj_p=5.11e-07
+
+  HiDeF_Cluster_Cluster3-89: Infantile convulsions and choreoathetosis ORPHA:31709
+    Combined Score=1685239.67, p=6.37e-10, adj_p=5.24e-07
+
+  HiDeF_Cluster_Cluster7-3: Autosomal dominant focal dystonia, DYT25 type ORPHA:329466
+    Combined Score=948885.16, p=1.25e-07, adj_p=4.37e-05
+
+  HiDeF_Cluster_Cluster8-1: Autosomal dominant focal dystonia, DYT25 type ORPHA:329466
+    Combined Score=948885.16, p=1.25e-07, adj_p=4.37e-05
+
+  HiDeF_Cluster_Cluster1-167: Ayme-Gripp syndrome ORPHA:1272
+    Combined Score=421329.00, p=2.52e-05, adj_p=2.84e-03
+
+  HiDeF_Cluster_Cluster2-473: NON RARE IN EUROPE: Non rare obesity ORPHA:521399
+    Combined Score=421329.00, p=2.52e-05, adj_p=2.84e-03
+
+  HiDeF_Cluster_Cluster3-453: 5q14.3 microdeletion syndrome ORPHA:228384
+    Combined Score=421329.00, p=2.52e-05, adj_p=2.84e-03
+
+  HiDeF_Cluster_Cluster4-315: X-linked non progressive cerebellar ataxia ORPHA:314978
+    Combined Score=421329.00, p=2.52e-05, adj_p=2.84e-03
+
+  HiDeF_Cluster_Cluster4-292: Waardenburg-Shah syndrome ORPHA:897
+    Combined Score=419718.31, p=2.63e-05, adj_p=2.92e-03
+
+  HiDeF_Cluster_Cluster4-362: WAGR syndrome ORPHA:893
+    Combined Score=419718.31, p=2.63e-05, adj_p=2.92e-03
+
+  HiDeF_Cluster_Cluster2-526: Hereditary sensory and autonomic neuropathy type 2 ORPHA:970
+    Combined Score=418924.53, p=2.68e-05, adj_p=2.95e-03
+
+  HiDeF_Cluster_Cluster2-233: 46,XY partial gonadal dysgenesis ORPHA:251510
+    Combined Score=413570.52, p=3.05e-05, adj_p=3.32e-03
+
+  HiDeF_Cluster_Cluster3-350: 46,XY partial gonadal dysgenesis ORPHA:251510
+    Combined Score=413570.52, p=3.05e-05, adj_p=3.32e-03
+
+  HiDeF_Cluster_Cluster2-369: Neu-Laxova syndrome ORPHA:2671
+    Combined Score=105436.78, p=5.00e-03, adj_p=7.18e-02
+
+  HiDeF_Cluster_Cluster5-180: Hyperandrogenism due to cortisone reductase deficiency ORPHA:168588
+    Combined Score=105436.78, p=5.00e-03, adj_p=7.18e-02
+
+  HiDeF_Cluster_Cluster1-258: Metaphyseal chondrodysplasia, Spahr type ORPHA:2501
+    Combined Score=105233.48, p=5.05e-03, adj_p=7.18e-02
+
+  HiDeF_Cluster_Cluster3-324: Autosomal dominant Charcot-Marie-Tooth disease type 2F ORPHA:99940
+    Combined Score=105233.48, p=5.05e-03, adj_p=7.18e-02
+
+  HiDeF_Cluster_Cluster4-186: Oculocutaneous albinism type 4 ORPHA:79435
+    Combined Score=105233.48, p=5.05e-03, adj_p=7.18e-02

@@ -1,0 +1,101 @@
+OMIM Phenotypic Series Analysis Report
+======================================
+
+PPI Source: combined26_multiplex
+Cluster Type: hidef_from_comparison
+Annotation: hidef_from_comparison
+OMIM PS File: ../../phenotypic_series/omim_phenotypic_series_enrichment.csv
+Background: 2992 multiplex network genes; 362 phenotypic series with >=1 network gene
+Multiple testing: Benjamini-Hochberg FDR, alpha=0.05
+Total clusters: 1822
+
+Analysis Results:
+Total phenotypic series enrichments: 7790
+Significant enrichments (adj p < 0.05): 19
+
+Phenotypic series per cluster:
+  Mean: 5.3
+  Median: 3.0
+  Range: 1-165
+
+Top 20 Enrichments:
+
+  HiDeF_Cluster_Cluster1-89: Bardet-Biedl syndrome (PS209900)
+    Combined Score=29.00, p=6.02e-12, adj_p=3.97e-06
+    Overlap: 5/14 genes
+
+  HiDeF_Cluster_Cluster1-128: Bardet-Biedl syndrome (PS209900)
+    Combined Score=21.47, p=5.66e-10, adj_p=1.87e-04
+    Overlap: 4/9 genes
+
+  HiDeF_Cluster_Cluster3-15: Long QT syndrome (PS192500)
+    Combined Score=19.65, p=3.45e-09, adj_p=5.91e-04
+    Overlap: 4/11 genes
+
+  HiDeF_Cluster_Cluster3-162: Mitochondrial complex I deficiency, nuclear type (PS252010)
+    Combined Score=19.33, p=4.73e-09, adj_p=6.24e-04
+    Overlap: 4/9 genes
+
+  HiDeF_Cluster_Cluster1-52: Bardet-Biedl syndrome (PS209900)
+    Combined Score=18.26, p=1.37e-08, adj_p=1.50e-03
+    Overlap: 4/18 genes
+
+  HiDeF_Cluster_Cluster2-291: Intellectual developmental disorder, autosomal dominant (PS156200)
+    Combined Score=17.17, p=4.02e-08, adj_p=3.28e-03
+    Overlap: 4/7 genes
+
+  HiDeF_Cluster_Cluster4-314: MHC class I deficiency (PS604571)
+    Combined Score=16.89, p=3.59e-09, adj_p=5.91e-04
+    Overlap: 3/4 genes
+
+  HiDeF_Cluster_Cluster3-15: Ventricular tachycardia, catecholaminergic polymorphic (PS604772)
+    Combined Score=14.86, p=3.70e-08, adj_p=3.28e-03
+    Overlap: 3/11 genes
+
+  HiDeF_Cluster_Cluster1-23: Intellectual developmental disorder, autosomal dominant (PS156200)
+    Combined Score=14.76, p=1.95e-06, adj_p=5.46e-02
+    Overlap: 5/36 genes
+
+  HiDeF_Cluster_Cluster2-263: Bardet-Biedl syndrome (PS209900)
+    Combined Score=14.70, p=4.48e-08, adj_p=3.28e-03
+    Overlap: 3/5 genes
+
+  HiDeF_Cluster_Cluster3-298: MHC class I deficiency (PS604571)
+    Combined Score=14.25, p=7.52e-08, adj_p=4.51e-03
+    Overlap: 3/9 genes
+
+  HiDeF_Cluster_Cluster2-444: Mitochondrial complex I deficiency, nuclear type (PS252010)
+    Combined Score=14.25, p=7.52e-08, adj_p=4.51e-03
+    Overlap: 3/4 genes
+
+  HiDeF_Cluster_Cluster2-378: Cortical dysplasia, complex, with other brain malformations (PS614039)
+    Combined Score=14.10, p=8.95e-08, adj_p=4.92e-03
+    Overlap: 3/6 genes
+
+  HiDeF_Cluster_Cluster3-153: Mucopolysaccharidoses (PS607014)
+    Combined Score=13.45, p=1.88e-07, adj_p=9.53e-03
+    Overlap: 3/9 genes
+
+  HiDeF_Cluster_Cluster2-150: Bardet-Biedl syndrome (PS209900)
+    Combined Score=12.54, p=5.35e-07, adj_p=2.52e-02
+    Overlap: 3/10 genes
+
+  HiDeF_Cluster_Cluster3-410: Spastic paraplegia (PS303350)
+    Combined Score=12.27, p=7.29e-07, adj_p=3.21e-02
+    Overlap: 3/4 genes
+
+  HiDeF_Cluster_Cluster4-38: Intellectual developmental disorder, autosomal dominant (PS156200)
+    Combined Score=12.25, p=5.28e-06, adj_p=8.94e-02
+    Overlap: 4/20 genes
+
+  HiDeF_Cluster_Cluster4-257: Intellectual developmental disorder, autosomal dominant (PS156200)
+    Combined Score=12.13, p=8.66e-07, adj_p=3.57e-02
+    Overlap: 3/4 genes
+
+  HiDeF_Cluster_Cluster1-5: Developmental and epileptic encephalopathy (PS308350)
+    Combined Score=11.87, p=6.19e-04, adj_p=1.00e+00
+    Overlap: 12/256 genes
+
+  HiDeF_Cluster_Cluster4-48: Immunodeficiency (select examples) (PS300755)
+    Combined Score=11.57, p=1.04e-05, adj_p=1.17e-01
+    Overlap: 4/13 genes

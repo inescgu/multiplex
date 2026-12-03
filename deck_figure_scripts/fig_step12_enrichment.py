@@ -48,11 +48,14 @@ def load_tsv(path):
     df = pd.read_csv(path, sep="\t")
     for s in SOURCES:
         df[f"hit_{s}"] = df[f"{s}_enrichments"].notna() & (df[f"{s}_enrichments"].astype(str) != "")
-    # Sources that were not run in this pipeline (e.g. OMIM / Orphanet, commented out in
-    # run_multiplex_enrichment_pipeline.py) have no hits at all; leave them out of
-    # "sources per gene" so the denominator is the number of sources actually tested.
+    # A source counts as run if it has any p-value in the table (the raw *_p_values column is
+    # kept for every gene even when no call survives correction). A source that ran but has no
+    # Benjamini-Hochberg hit (e.g. phenotypes) stays in the figure with 0; a source that never
+    # ran (no p-values at all) is left out so the "of N" denominator is the sources tested.
     global SOURCES_RUN
-    SOURCES_RUN = [s for s in SOURCES if df[f"hit_{s}"].any()]
+    SOURCES_RUN = [s for s in SOURCES
+                   if df[f"hit_{s}"].any()
+                   or (f"{s}_p_values" in df and (df[f"{s}_p_values"].fillna("").astype(str) != "").any())]
     df["n_sources"] = df[[f"hit_{s}" for s in SOURCES_RUN]].sum(axis=1)
     return df
 
@@ -84,10 +87,11 @@ def fig_saturation(df, out, fs=None):
     for off, mask, col, lab in [(-w / 2, seed, C.BLUE, f"seeds (n={int(seed.sum()):,})"),
                                 (w / 2, ~seed, C.ORANGE, f"neighbours (n={int((~seed).sum()):,})")]:
         b.bar(ks + off, [(df.loc[mask, "n_sources"] == k).mean() * 100 for k in ks], width=w, color=col, label=lab)
+    b.set_ylim(0, b.get_ylim()[1] * 1.35)   # headroom so the legend sits above the bars
     b.set_xticks(ks); b.set_xlabel(f"sources with a hit (of {len(SOURCES_RUN)})"); b.set_ylabel("% of genes in group")
     b.legend(loc="upper left")
     panel_title(b, "Sources per gene")
-    caption(fig, f"Unadjusted cluster-level p < 0.05; {n:,} genes in the combined table. A gene counts once per source "
+    caption(fig, f"Benjamini-Hochberg adjusted cluster-level q < 0.05; {n:,} genes with a hit in >= 1 source. A gene counts once per source "
                  "however many of its nested clusters are significant.", y=-0.1)
     return save(fig, out)
 
@@ -127,12 +131,19 @@ def fig_category_calls(df, out, source="spatial", title="Top spatial call per cl
         for c in set(_list(v)): cnt[c] += 1
     items = cnt.most_common(top)[::-1]
     fig, ax = plt.subplots(figsize=figsize(fs, SLOT_PANEL))
-    bars = ax.barh(range(len(items)), [v for _, v in items], color=C.BLUE, height=0.62)
+    if not items:   # e.g. phenotypes: no cluster survives BH correction
+        print(f"  [note] {source}: no Benjamini-Hochberg significant calls; writing a placeholder panel")
+        ax.axis("off")
+        ax.text(0.5, 0.5, f"No {source.replace('_', ' ')} call passes\nBenjamini-Hochberg q < 0.05",
+                ha="center", va="center", fontsize=FS["label"], color=C.MUTED, transform=ax.transAxes)
+        panel_title(ax, title)
+        return save(fig, out)
+    bars =ax.barh(range(len(items)), [v for _, v in items], color=C.BLUE, height=0.62)
     ax.set_yticks(range(len(items))); ax.set_yticklabels([k.replace("_", " ") for k, _ in items])
     mx = max(v for _, v in items); ax.set_xlim(0, mx * 1.18); ax.set_xlabel("genes")
     bar_value_labels(ax, bars, [v for _, v in items])
     panel_title(ax, title)
-    caption(fig, f"Genes in >= 1 cluster whose {what} (unadjusted p < 0.05).", y=-0.11)
+    caption(fig, f"Genes in >= 1 cluster whose {what} (Benjamini-Hochberg q < 0.05).", y=-0.11)
     return save(fig, out)
 
 
