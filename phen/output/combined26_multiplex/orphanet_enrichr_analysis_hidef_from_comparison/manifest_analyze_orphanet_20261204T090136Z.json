@@ -1,0 +1,68 @@
+{
+  "script": "analyze_orphanet.py",
+  "full_command": "analyze_orphanet.py",
+  "args": {
+    "persistence_threshold": 8,
+    "ppi_source": "combined26_multiplex"
+  },
+  "inputs": {
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/results_cpm/heterogeneous_hidef_faithful_cpm.nodes": {
+      "size": 897745,
+      "mtime": "2026-11-02T10:30:12.855854+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/supra_graph.pkl": {
+      "size": 967235,
+      "mtime": "2026-11-10T13:38:47.707270+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/00_inputs/seed_genes.csv": {
+      "size": 6261,
+      "mtime": "2025-09-20T10:14:29.134378+00:00"
+    }
+  },
+  "timestamp_utc": "2026-12-04T09:01:36.382106+00:00",
+  "hostname": "node-h08.lisc",
+  "slurm_job_id": "8358468",
+  "git": {
+    "git_available": true,
+    "commit": "a83655d7cd09a64d9c408bf25782d3ca75212ad6",
+    "dirty": true,
+    "dirty_files": [
+      "M deck_figure_scripts/deck_figures_attacks/fig31a_source_saturation.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig32d_calls_per_gene.png",
+      " M deck_figure_scripts/deck_figures_attacks/fig36a_split_timing.png",
+      " M deck_figure_scripts/deck_figures_pb/fig31a_source_saturation.png",
+      " M deck_figure_scripts/deck_figures_pb/fig32d_calls_per_gene.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page1of6.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page2of6.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page3of6.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page4of6.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page5of6.png",
+      " D deck_figure_scripts/deck_figures_pb/fig33a_lollipop_grid_tier1_page6of6.png",
+      " M phen/analyze_orphanet_enrichr.ipynb",
+      " D phen/output/combined26_multiplex/orphanet_enrichr_analysis_hidef_from_comparison/analysis_report.txt",
+      " D phen/output/combined26_multiplex/orphanet_enrichr_analysis_hidef_from_comparison/orphanet_enrichr_summary.txt",
+      " M phen/pipeline_config.py",
+      " M phen/plots/combined26_multiplex/orphanet_enrichr_analysis_hidef_from_comparison_hidef_from_comparison/orphanet_enrichr_volcano_plot.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier1_part1of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier1_part2of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier1_part3of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part1of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part2of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier2_part3of3.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part1of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part2of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part3of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier3_part4of4.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part1of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part2of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part3of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part4of5.png",
+      " M phen/plots/combined26_multiplex/persistence_lollipop/persistence_lollipop_hidef_from_comparison_percentile_tiers_tier4_part5of5.png",
+      " M phen/run_multiplex_enrichment_pipeline.py"
+    ],
+    "branch": "main"
+  },
+  "extra": {
+    "n_clusters_loaded": 1822
+  }
+}

@@ -25,6 +25,7 @@ from analyze_proteomics import ProteomicsAnalyzer
 from analyze_phenotypes import PhenotypesAnalyzer
 from analyze_neuropathic_pain import NeuropathicPainAnalyzer
 from analyze_spatial_transcriptomics import SpatialTranscriptomicsAnalyzer
+from analyze_orphanet import OrphanetAnalyzer
 # from analyze_omim_ps import OMIMPhenotypicSeriesAnalyzer  # wherever this class lives
 
 # --- new modules from this conversation ---
@@ -139,11 +140,15 @@ spatial = SpatialTranscriptomicsAnalyzer(
 )
 _run(spatial)
 
-# OMIM phenotypic series and Orphanet are NOT run here: they live in
-# analyze_omim_PS_enrichr.ipynb and analyze_orphanet_enrichr.ipynb (Orphanet needs
-# internet for Enrichr, so run it from JupyterHub / the login node, not a compute
-# node). Run those notebooks first, then this script (or `--combine-only`) picks up
-# their output folders in STEP 3/4.
+# Orphanet: local hypergeometric test against Orphadata en_product6.xml (no internet).
+# It loads the clusters itself (MultiplexClusterLoaderMixin), so it is not patched.
+if COMBINE_ONLY:
+    print("  --combine-only: skipping OrphanetAnalyzer (keeping its existing output)\n")
+else:
+    print(f"  -> {'OK' if OrphanetAnalyzer().run_analysis() else 'FAILED'}\n")
+
+# OMIM phenotypic series is NOT run here: run analyze_omim_PS_enrichr.ipynb first;
+# STEP 3/4 pick up its output folder.
 
 
 # ============================================================================

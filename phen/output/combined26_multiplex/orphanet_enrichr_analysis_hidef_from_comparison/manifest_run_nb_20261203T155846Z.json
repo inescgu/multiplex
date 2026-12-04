@@ -1,0 +1,37 @@
+{
+  "script": "/tmp/claude-12556/-lisc-home-user-gerardursin-multiplex/9c14a904-415e-4802-842c-d365c71ec4f3/scratchpad/run_nb.py",
+  "full_command": "/tmp/claude-12556/-lisc-home-user-gerardursin-multiplex/9c14a904-415e-4802-842c-d365c71ec4f3/scratchpad/run_nb.py analyze_orphanet_enrichr.ipynb",
+  "args": {
+    "persistence_threshold": 8,
+    "ppi_source": "combined26_multiplex"
+  },
+  "inputs": {
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/results_cpm/heterogeneous_hidef_faithful_cpm.nodes": {
+      "size": 897745,
+      "mtime": "2026-11-02T10:30:12.855854+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/11_hidef_module/supra_graph.pkl": {
+      "size": 967235,
+      "mtime": "2026-11-10T13:38:47.707270+00:00"
+    },
+    "/lisc/home/user/gerardursin/multiplex/00_inputs/seed_genes.csv": {
+      "size": 6261,
+      "mtime": "2025-09-20T10:14:29.134378+00:00"
+    }
+  },
+  "timestamp_utc": "2026-12-03T15:58:46.343520+00:00",
+  "hostname": "login01.lisc",
+  "slurm_job_id": null,
+  "git": {
+    "git_available": true,
+    "commit": "a83655d7cd09a64d9c408bf25782d3ca75212ad6",
+    "dirty": true,
+    "dirty_files": [
+      "M phen/analyze_orphanet_enrichr.ipynb"
+    ],
+    "branch": "main"
+  },
+  "extra": {
+    "n_clusters_loaded": 1822
+  }
+}

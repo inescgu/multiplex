@@ -64,6 +64,10 @@ DISEASE_MODULE_DIR = str(ROOT / "06_disease_module")
 REFERENCE_GRAPH_PKL = str(ROOT / "04_multixrank_prep" / "multixrank_hetero_input_pseudobulk" / "gene_reference_graph.pkl")
 SEED_GENES_FILE = str(ROOT / "00_inputs" / "seed_genes.csv")
 
+# Orphadata "Genes associated with rare diseases" (en_product6.xml, CC BY 4.0), used by
+# analyze_orphanet.py. Kept on scratch (too large for the home folder).
+ORPHANET_PRODUCT6_FILE = "/lisc/data/scratch/menche/ines/orphanet/en_product6.xml"
+
 # The --neighbors value actually used for the .nodes/.edges files above.
 # Record it here so every downstream script that reports on "the current
 # result" can print it, instead of you having to remember which sbatch
@@ -102,6 +106,7 @@ def check_paths(verbose=True):
         "DISEASE_MODULE_DIR": DISEASE_MODULE_DIR,
         "REFERENCE_GRAPH_PKL": REFERENCE_GRAPH_PKL,
         "SEED_GENES_FILE": SEED_GENES_FILE,
+        "ORPHANET_PRODUCT6_FILE": ORPHANET_PRODUCT6_FILE,
     }
     missing = [k for k, v in paths.items() if not Path(v).exists()]
     if verbose:
